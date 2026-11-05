@@ -1,0 +1,71 @@
+# Bilateral motor-cortex fNIRS during left and right finger tapping and foot tapping (Bak et al. 2019)
+
+Private NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). It is not for publication by this deposit; please obtain and cite the original release.
+
+## Source
+
+- Repository: figshare (figshare:9783755)
+- Dataset DOI: https://doi.org/10.6084/m9.figshare.9783755.v2
+- URL: https://figshare.com/articles/Open_access_fNIRS_dataset_for_classification_of_the_unilateral_finger-_and_foot-tapping/9783755
+- Creators (repository metadata): Sujin Bak; Jinwoo Park; Jaeyoung Shin; Jichai Jeong
+- Publication year: 2019
+- Licence stated by the source: CC-BY-4.0
+- Associated paper: doi:10.3390/electronics8121486 (Open-Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping) [repository metadata (unknown)]
+
+## Contents of this copy
+
+- Recordings converted: 30 of 30 selected (table files in the release); subjects: 30; total duration: 18.753 h.
+- fNIRS recording files found by the census, by format: {}. Only the table files were converted.
+- 30 files were selected from the archive's own member list, because the census inventory lists at most 3000 entries of this release.
+- Other files in the release, not converted (file type: count, from the census inventory): {'': 1}. They stay available from the source repository.
+- Not converted: the BBCI montage struct mnt (positions NaN; mnt.box is the plot arrangement of the paper's figures 3 and 4), the per-channel signal-to-noise ratios dat.snr, and the info structs nfo/dat apart from fs and channel labels. The paper's 'three separate sessions' are not marked in the files: each participant has one continuous recording (2250 s).
+- Tasks (BIDS task labels): tapping.
+- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWHBO': 600, 'NIRSCWHBR': 600}. channels.tsv units are n/a unless the SNIRF file states a dataUnit or the Data provenance section below gives the unit.
+
+## Participants
+
+- participants.tsv lists the 30 converted subjects. Only participant_id is given as a column; see the notes below for what the release states about the participants.
+- Paper: 30 volunteers (29 right-handed; 17 males), 23.4 ± 2.5 years. No per-participant table is released.
+
+## Conversion
+
+- signal tables were written to SNIRF 1.1. Hemoglobin columns became processed channels (SNIRF dataType 99999 with dataTypeLabel HbO/HbR; BIDS types NIRSCWHBO/NIRSCWHBR); values are unchanged. The tables carry no probe pair list, so source/detector indices are the channel numbers of the export (S<k>_D<k>), not optode identities; no positions are stored (optodes n/a). Event codes from the marker (or Task) column became stim groups.
+- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
+- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
+- 30 of 30 converted files open with mne.io.read_raw_snirf (MNE-Python).
+- Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.
+- Notes from the readers: channel names carry channel numbers only (no source/detector pairs): source/detector indices are the release's channel numbers (nfo.clab 'Ch<kk>oxy' / 'Ch<kk>deoxy' (channels 01-20; no source/detector pairs in the release)); fs 13.3333 Hz from nfo.fs; hemoglobin values are in mM.cm (concentration x path length) as released (stated by the data release (every 'fNIRS NN.mat': dat.yUnit)); SNIRF dataUnit left out because SNIRF/MNE have no such unit; channels.tsv units states it; probe wavelengths [780.0, 805.0, 830.0] nm (hemoglobin-only source file) from from the device specification, not the dataset (https://doi.org/10.3389/fninf.2018.00005 (Shin et al. 2018, same group and same LIGHTNIRS device, Materials and methods > Preprocessing); https://www.neurospec.); stimulus names mapped to one spelling per trigger code (dataset config trial_type_map).
+
+## Data provenance
+
+Acquisition facts that the recording files do not state, with where each value comes from. Confidence: stated (the release), paper (associated paper), device-spec (manufacturer specification of the named model), software-convention (documented export convention of the software that wrote the files), derived-from-data (a test on the data).
+
+| Fact | Value | Source | Quote | Confidence |
+|---|---|---|---|---|
+| Wavelengths (nm) | 780, 805, 830 | https://doi.org/10.3389/fninf.2018.00005 (Shin et al. 2018, same group and same LIGHTNIRS device, Materials and methods > Preprocessing); https://www.neurosp... | ΔOD is the change in the detected OD at the wavelength provided in the subscript (780, 805, or 830 nm); distributor: 'The three-wavelength technology (780, 805, and 830 nm) in LIGHTNIRS' | device-spec |
+| Sampling frequency (Hz) | 13.333333333333334 | every 'fNIRS NN.mat': nfo.fs and dat.fs | nfo.fs 13.333333333333334 | stated |
+| Device | Shimadzu LIGHTNIRS | https://doi.org/10.3390/electronics8121486 (2.2 Apparatus) | The fNIRS data were recorded by a three-wavelength continuous-time multi-channel fNIRS system (LIGHTNIRS, Shimadzu, Kyoto, Japan) consisting of eight light sources (Tx) and eight detectors (Rx). | paper |
+| Channel kinds | HbO (labels Ch<kk>oxy) and HbR (labels Ch<kk>deoxy); one MATLAB variable ch<i... | every 'fNIRS NN.mat': nfo.clab, dat.signal | dat.signal 'NIRS (oxy, deoxy)'; nfo.clab ['Ch01oxy', ..., 'Ch20oxy', 'Ch01deoxy', ..., 'Ch20deoxy'] | stated |
+| Hemoglobin unit | mM*cm | every 'fNIRS NN.mat': dat.yUnit | dat.yUnit 'mM*cm' | stated |
+| Channel layout | BBCI toolbox MATLAB export: variables ch1..ch40 (one continuous vector per ch... | release zip fNIRS data.zip, 'fNIRS 01.mat'..'fNIRS 30.mat' (inspected in Job g3c-f9198932-insp2) | fNIRS 01.mat: 40 vectors ch1..ch40 of 30003 samples; nfo.T 30003; mrk.time (75,) ms; mrk.className ['RIGHT', 'LEFT', 'FOOT'] | stated |
+
+- Flag: Wavelengths (nm) not stated by the release or its paper; the value comes from the device specification, a software convention or a test on the data (see Confidence), not from the dataset.
+- Hemoglobin values are in mM.cm (concentration change x optical path length), as released. SNIRF has no dataUnit for this, so the SNIRF files carry none and mne.io.read_raw_snirf reads the values unscaled; channels.tsv states mM.cm. To get a concentration change, divide by the path length (source-detector distance x DPF): paper figure 3/4 captions: 'The X- and Y-axes units are ms and mM·cm, respectively.'.
+- Wavelengths (nm): this release's paper (doi:10.3390/electronics8121486) only says 'a three-wavelength continuous-time multi-channel fNIRS system (LIGHTNIRS, Shimadzu, Kyoto, Japan)'; the Shimadzu specification page lists '3-wavelength near-infrared semiconductor lasers' without nm. Files hold HbO/HbR only; the wavelengths fill the SNIRF probe
+
+## Optode positions
+
+- The converted recording files carry no optode positions. Probe layouts or positions kept in other files of the release (for example probeInfo.mat or layout files) are not converted; optodes.tsv lists the optodes with n/a coordinates.
+
+## Events
+
+- 2250 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.
+- Events are the release's BBCI markers (mrk): one marker per trial at the start of the 10 s task period (mrk.time in ms, class from the one-hot mrk.y and mrk.className 'RIGHT', 'LEFT', 'FOOT'), mapped to trial_type right_finger_tapping / left_finger_tapping / foot_tapping. Onset = sample ceil(time*fs/1000) as in bbci_public proc_segmentation (1-based). Duration 10 s is the task period stated by the paper ('A single trial included an introduction period (2 s) and a task period (10 s), followed by an inter-trial break (17-19 s).' and 'triggers were transmitted and marked in the data file at the start of the task periods'). 75 markers per participant, 25 per class (checked in all 30 files; mrk.event.desc equals the mrk.y class in every file). Paper: RHT/LHT = unilateral complex finger tapping at 2 Hz (thumb to each finger in turn and back); FT = tapping the foot on the side of the dominant hand at 1 Hz.
+
+## Known gaps
+
+- Channels are named Ch01..Ch20 (oxy/deoxy); the release gives no source/detector pairs and no optode positions (mnt.x / mnt.y / mnt.pos_3d are NaN), so source and detector indices are the channel numbers. Paper: 8 sources and 8 detectors, 'Ch01-10 and Ch11-20 are located around C3 (Ch09) and C4 (Ch18), respectively', 30 mm source-detector distance.
+- Hb values are concentration x path length (mM*cm, stated by the files and the paper's figure captions), which SNIRF / MNE cannot express: the unit is stated in channels.tsv and the sidecar, values as released.
+- Wavelengths 780/805/830 nm are not stated by this release or its paper (only 'three-wavelength'); they are taken from the same group's LIGHTNIRS paper (device-spec).
+- Values are zero at the first sample of every channel (changes relative to the recording start, as exported); they are not band-pass filtered (power above 0.2 Hz is 16-70 % of the total per file, median over channels).
+

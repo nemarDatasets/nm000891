@@ -1,0 +1,54 @@
+{
+  "facts": {
+    "wavelengths": {
+      "value": [
+        780,
+        805,
+        830
+      ],
+      "confidence": "device-spec",
+      "source": "https://doi.org/10.3389/fninf.2018.00005 (Shin et al. 2018, same group and same LIGHTNIRS device, Materials and methods > Preprocessing); https://www.neurospec.com/products/lightnirs (distributor page)",
+      "quote": "ΔOD is the change in the detected OD at the wavelength provided in the subscript (780, 805, or 830 nm); distributor: 'The three-wavelength technology (780, 805, and 830 nm) in LIGHTNIRS'",
+      "note": "this release's paper (doi:10.3390/electronics8121486) only says 'a three-wavelength continuous-time multi-channel fNIRS system (LIGHTNIRS, Shimadzu, Kyoto, Japan)'; the Shimadzu specification page lists '3-wavelength near-infrared semiconductor lasers' without nm. Files hold HbO/HbR only; the wavelengths fill the SNIRF probe"
+    },
+    "sampling_frequency": {
+      "value": 13.333333333333334,
+      "confidence": "stated",
+      "source": "every 'fNIRS NN.mat': nfo.fs and dat.fs",
+      "quote": "nfo.fs 13.333333333333334"
+    },
+    "device": {
+      "value": "Shimadzu LIGHTNIRS",
+      "confidence": "paper",
+      "source": "https://doi.org/10.3390/electronics8121486 (2.2 Apparatus)",
+      "quote": "The fNIRS data were recorded by a three-wavelength continuous-time multi-channel fNIRS system (LIGHTNIRS, Shimadzu, Kyoto, Japan) consisting of eight light sources (Tx) and eight detectors (Rx)."
+    },
+    "channel_kinds": {
+      "value": "HbO (labels Ch<kk>oxy) and HbR (labels Ch<kk>deoxy); one MATLAB variable ch<i> per label in nfo.clab order",
+      "confidence": "stated",
+      "source": "every 'fNIRS NN.mat': nfo.clab, dat.signal",
+      "quote": "dat.signal 'NIRS (oxy, deoxy)'; nfo.clab ['Ch01oxy', ..., 'Ch20oxy', 'Ch01deoxy', ..., 'Ch20deoxy']"
+    },
+    "hb_unit": {
+      "value": "mM*cm",
+      "confidence": "stated",
+      "source": "every 'fNIRS NN.mat': dat.yUnit",
+      "quote": "dat.yUnit 'mM*cm'",
+      "note": "paper figure 3/4 captions: 'The X- and Y-axes units are ms and mM·cm, respectively.'"
+    },
+    "layout": {
+      "value": "BBCI toolbox MATLAB export: variables ch1..ch40 (one continuous vector per channel label), mrk (time ms, y one-hot, className), mnt (positions NaN, box), nfo (fs, clab, T), dat (yUnit, snr)",
+      "confidence": "stated",
+      "source": "release zip fNIRS data.zip, 'fNIRS 01.mat'..'fNIRS 30.mat' (inspected in Job g3c-f9198932-insp2)",
+      "quote": "fNIRS 01.mat: 40 vectors ch1..ch40 of 30003 samples; nfo.T 30003; mrk.time (75,) ms; mrk.className ['RIGHT', 'LEFT', 'FOOT']"
+    }
+  },
+  "confidence_classes": {
+    "stated": "stated by the data release",
+    "paper": "stated by the associated paper",
+    "device-spec": "from the device specification, not the dataset",
+    "software-convention": "from the documented export convention of the software, not the dataset",
+    "derived-from-data": "derived from the data, not stated by the release"
+  },
+  "rule": "Find missing facts in the release, paper, device specification, software convention or data; record source, quote and confidence; never invent a value"
+}
