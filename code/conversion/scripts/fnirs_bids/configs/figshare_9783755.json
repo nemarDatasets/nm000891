@@ -1,0 +1,59 @@
+{
+ "reader": "arrays",
+ "list_archive_members": [
+  "fNIRS data.zip"
+ ],
+ "include_regex": "!fNIRS \\d+\\.mat$",
+ "subject_regex": "fNIRS (\\d+)\\.mat$",
+ "subjects_expected": 30,
+ "subjects_evidence": "30 files 'fNIRS 01.mat'..'fNIRS 30.mat' in the release zip; paper (doi:10.3390/electronics8121486): 'A total of 30 volunteers (29 right-handed; 17 males; 23.4 ± 2.5 years old (mean ± standard deviation)) participated in this study.'",
+ "task": "tapping",
+ "arrays": {
+  "container": "mat",
+  "signals": [
+   {
+    "var_template": "ch{i}",
+    "names_var": "nfo.clab",
+    "kind_regex": {
+     "HbO": "(?<!de)oxy$",
+     "HbR": "deoxy$"
+    },
+    "channel_regex": "^Ch0*(\\d+)(?:oxy|deoxy)$"
+   }
+  ],
+  "fs_var": "nfo.fs",
+  "unit_source": "release: dat.yUnit 'mM*cm' (a path-length unit SNIRF cannot express: set by facts.hb_unit, written to channels.tsv / sidecar), dat.xUnit 'ms', dat.signal 'NIRS (oxy, deoxy)' in every file",
+  "channels_source": "nfo.clab 'Ch<kk>oxy' / 'Ch<kk>deoxy' (channels 01-20; no source/detector pairs in the release)",
+  "events": [
+   {
+    "var": "mrk",
+    "mode": "bbci_mrk",
+    "duration": 10.0,
+    "duration_source": "paper: task period 0-10 s"
+   }
+  ]
+ },
+ "trial_type_map": {
+  "RIGHT": "right_finger_tapping",
+  "LEFT": "left_finger_tapping",
+  "FOOT": "foot_tapping"
+ },
+ "events_note": "Events are the release's BBCI markers (mrk): one marker per trial at the start of the 10 s task period (mrk.time in ms, class from the one-hot mrk.y and mrk.className 'RIGHT', 'LEFT', 'FOOT'), mapped to trial_type right_finger_tapping / left_finger_tapping / foot_tapping. Onset = sample ceil(time*fs/1000) as in bbci_public proc_segmentation (1-based). Duration 10 s is the task period stated by the paper ('A single trial included an introduction period (2 s) and a task period (10 s), followed by an inter-trial break (17-19 s).' and 'triggers were transmitted and marked in the data file at the start of the task periods'). 75 markers per participant, 25 per class (checked in all 30 files; mrk.event.desc equals the mrk.y class in every file). Paper: RHT/LHT = unilateral complex finger tapping at 2 Hz (thumb to each finger in turn and back); FT = tapping the foot on the side of the dominant hand at 1 Hz.",
+ "not_converted_note": "Not converted: the BBCI montage struct mnt (positions NaN; mnt.box is the plot arrangement of the paper's figures 3 and 4), the per-channel signal-to-noise ratios dat.snr, and the info structs nfo/dat apart from fs and channel labels. The paper's 'three separate sessions' are not marked in the files: each participant has one continuous recording (2250 s).",
+ "known_gaps": [
+  "Channels are named Ch01..Ch20 (oxy/deoxy); the release gives no source/detector pairs and no optode positions (mnt.x / mnt.y / mnt.pos_3d are NaN), so source and detector indices are the channel numbers. Paper: 8 sources and 8 detectors, 'Ch01-10 and Ch11-20 are located around C3 (Ch09) and C4 (Ch18), respectively', 30 mm source-detector distance",
+  "Hb values are concentration x path length (mM*cm, stated by the files and the paper's figure captions), which SNIRF / MNE cannot express: the unit is stated in channels.tsv and the sidecar, values as released",
+  "Wavelengths 780/805/830 nm are not stated by this release or its paper (only 'three-wavelength'); they are taken from the same group's LIGHTNIRS paper (device-spec)",
+  "Values are zero at the first sample of every channel (changes relative to the recording start, as exported); they are not band-pass filtered (power above 0.2 Hz is 16-70 % of the total per file, median over channels)"
+ ],
+ "participants_note": [
+  "Paper: 30 volunteers (29 right-handed; 17 males), 23.4 ± 2.5 years. No per-participant table is released."
+ ],
+ "sidecar_meta": {
+  "ManufacturerName": "Shimadzu",
+  "Model": "LIGHTNIRS"
+ },
+ "license": "CC-BY-4.0",
+ "license_evidence": "figshare API license 'CC BY 4.0' (https://creativecommons.org/licenses/by/4.0/)",
+ "name": "Bilateral motor-cortex fNIRS during left and right finger tapping and foot tapping (Bak et al. 2019)"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "figshare_9783755",
+ "cid": "figshare:9783755",
+ "decision": "convert",
+ "reason": "goal300 new",
+ "family": "BBCI mat",
+ "fam_order": "1",
+ "hours": "",
+ "participants": "30",
+ "format": "BBCI mat",
+ "device": "unknown",
+ "licence": "CC BY 4.0",
+ "size_gb": "",
+ "n_files": "",
+ "bids_compliant": "no",
+ "local_path": "/voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/raw/figshare_9783755",
+ "title": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping"
+}
