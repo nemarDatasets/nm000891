@@ -1,0 +1,80 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Sujin Bak": {},
+    "Jinwoo Park": {},
+    "Jaeyoung Shin": {
+      "orcid": "0000-0003-2899-6893"
+    },
+    "Jichai Jeong": {}
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.6084/m9.figshare.9783755.v2",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.3390/electronics8121486",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm000891",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm000891",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "10.3389/fninf.2018.00005",
+      "identifier_type": "DOI",
+      "relation_type": "References"
+    }
+  ],
+  "title": "Bilateral motor-cortex fNIRS during left and right finger tapping and foot tapping (Bak et al. 2019)",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "nirs"
+  ],
+  "resource_type_specific": "fNIRS Dataset",
+  "sizes": [
+    "286 MB (31 files)"
+  ],
+  "formats": [
+    ".json",
+    ".snirf",
+    ".tsv"
+  ],
+  "description": "This dataset contains continuous-wave fNIRS recordings from bilateral motor cortex of 30 healthy volunteers performing unilateral left and right finger tapping and foot tapping. Hemoglobin (HbO and HbR) signals from 20 channels were acquired at 13.33 Hz with a Shimadzu LIGHTNIRS system. This copy converts the public figshare release to BIDS-NIRS (SNIRF), with event markers for 2250 trials across the three task classes, to support fNIRS-based classification of motor tasks.",
+  "methods_description": "Recordings used a three-wavelength continuous-wave multi-channel fNIRS system (Shimadzu LIGHTNIRS) with eight sources and eight detectors, yielding 20 channels of HbO and HbR sampled at 13.33 Hz. Each participant had one continuous recording of about 2250 s with 10 s task periods of right finger, left finger, or foot tapping.",
+  "keywords": [
+    {
+      "term": "fNIRS"
+    },
+    {
+      "term": "finger tapping"
+    },
+    {
+      "term": "foot tapping"
+    },
+    {
+      "term": "Motor Cortex",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D009044"
+    },
+    {
+      "term": "brain-computer interface"
+    },
+    {
+      "term": "classification"
+    }
+  ],
+  "source_hash": "e86afc2e57f9d38ce71b1969fb4aa46f2b067360bf38bb9815fc620d90dac9a4"
+}
