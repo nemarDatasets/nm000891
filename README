@@ -75,3 +75,13 @@ Acquisition facts that the recording files do not state, with where each value c
 - code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
 - code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
 - code/qc/: unit check FLAG (hbo: declared unit implies median SD 116 uM (outside 0.005-50.0 uM); magnitudes fit mM (scaling factor ~1e+1); declared unit implies median SD 148 uM (outside 0.005-50.0 uM); magnitudes fit mM (scaling factor ~1e+1); hbr: declared unit implies median SD 122 uM (outside 0.005-50.0 uM); magnitudes fit); channel layout CONSISTENT, 1 outlier recordings.
+
+## Paper and verification
+
+- Repository record: Sujin Bak (first author) (2019). Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping. https://doi.org/10.6084/m9.figshare.9783755.v2
+- Association with this dataset: no-paper (data statement: figshare record 'Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping' (this release) / deposit ReferencesAndLink [...]; task: unilateral finger- and foot-tapping, ternary classification / deposit TaskName tapping; authors: Bak S., Park J., Shin J., Jeong J. / deposit same four authors).
+- Checked against this deposit at commit 54d473868fc8 (facts-lane match in code/paper_match/match.json; every fact with deposit value, paper value, verdict, quote and source/page in code/paper_match/MATCH.md).
+- Copy in this deposit: sourcedata/paper/10.6084_m9.figshare.9783755.v2.txt (CC-BY; see sourcedata/paper/LICENSE.txt).
+- Agrees (0): none of the checked facts.
+- Filled in from the repository record (0): no BIDS metadata field.
+- Disagrees (0): nothing.

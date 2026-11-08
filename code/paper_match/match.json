@@ -1,0 +1,77 @@
+{
+ "nm": "nm000891",
+ "written_utc": "2026-11-08T16:56:38Z",
+ "matched_against": {
+  "repo": "nemarDatasets/nm000891",
+  "branch": "main",
+  "sha": "54d473868fc8960460d49c82945b1ea19d53c286",
+  "commit_date": "2026-11-05T21:55:53+00:00",
+  "commit_subject": "1.0.1: add sourcedata/ (original release, 3 files), code/ (conversion code a4118ef952, review, gate), code/qc/ (units, channels)",
+  "cloned_utc": "2026-11-08T15:31:15Z",
+  "method": "fresh git clone --depth 1 --filter=blob:limit=2m of main (text files only), read-only"
+ },
+ "document": {
+  "k": 9,
+  "doi": "10.6084/m9.figshare.9783755.v2",
+  "title": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
+  "source_kind": "repository record (DataCite / repository API)",
+  "source_url": "https://api.datacite.org/dois/10.6084%2Fm9.figshare.9783755.v2",
+  "indexed_text": "text/nm000891__9.txt",
+  "kind": "repository-record",
+  "first_author": "Sujin Bak",
+  "year": 2019,
+  "licence_of_this_copy": "https://creativecommons.org/licenses/by/4.0/legalcode",
+  "plain_text": "text/nm000891.txt",
+  "meta": "text/nm000891.meta.json"
+ },
+ "association": {
+  "verdict": "no-paper",
+  "evidence": [
+   {
+    "what": "data statement",
+    "paper": "figshare record 'Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping' (this release)",
+    "deposit": "ReferencesAndLinks doi:10.6084/m9.figshare.9783755.v2 and doi:10.3390/electronics8121486",
+    "quote": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
+    "location": "record",
+    "source": "https://api.datacite.org/dois/10.6084%2Fm9.figshare.9783755.v2 [repository record (DataCite / repository API); paper doi:10.6084/m9.figshare.9783755.v2; record, paragraph 0 of text/nm000891__9.txt]"
+   },
+   {
+    "what": "task",
+    "paper": "unilateral finger- and foot-tapping, ternary classification",
+    "deposit": "TaskName tapping",
+    "quote": "fNIRS dataset for ternary classification",
+    "location": "record > description (Abstract)",
+    "source": "https://api.datacite.org/dois/10.6084%2Fm9.figshare.9783755.v2 [repository record (DataCite / repository API); paper doi:10.6084/m9.figshare.9783755.v2; record > description (Abstract), paragraph 4 of text/nm000891__9.txt]"
+   },
+   {
+    "what": "authors",
+    "paper": "Bak S., Park J., Shin J., Jeong J.",
+    "deposit": "same four authors"
+   }
+  ],
+  "note": "record gives no device, N or ethics details"
+ },
+ "fields": [],
+ "ethics": {
+  "committee": null,
+  "protocol_number": null,
+  "consent": null
+ },
+ "name_check": {
+  "name": "Bilateral motor-cortex fNIRS during left and right finger tapping and foot tapping (Bak et al. 2019)",
+  "mismatches": [],
+  "note": "no paper matched; name not checked automatically"
+ },
+ "_paperenrich": {
+  "written_by": "paperenrich writer lane (subagent 9150a19c)",
+  "screen": "fnirs_bids.enrich.screen_generated (dataset forbidden tokens)",
+  "withheld_paths": [],
+  "copy_licence": "CC-BY",
+  "quotes": "as matched",
+  "NIRSPlacementScheme_rule": {
+   "class": "none",
+   "why": "no placement facts"
+  },
+  "cap_rule": "no holder fact"
+ }
+}
