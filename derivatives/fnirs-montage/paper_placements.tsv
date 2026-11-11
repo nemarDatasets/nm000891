@@ -1,0 +1,3 @@
+evidence_id	file	line	kind	role	label	assigned_to	x	y	z	space	quote
+E0001	README	67	label	channel	C3	CH9	-65.36	-11.63	64.36	standard_1005 template (fsaverage MRI mm)	Paper: 8 sources and 8 detectors, 'Ch01-10 and Ch11-20 are located around C3 (Ch09) and C4 (Ch18), respectively', 30 mm source-detector distance.
+E0002	README	67	label	channel	C4	CH18	67.12	-10.9	63.58	standard_1005 template (fsaverage MRI mm)	Paper: 8 sources and 8 detectors, 'Ch01-10 and Ch11-20 are located around C3 (Ch09) and C4 (Ch18), respectively', 30 mm source-detector distance.
