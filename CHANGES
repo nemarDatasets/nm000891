@@ -1,3 +1,6 @@
+1.0.5
+  - GeneratedBy CodeURL now points to the conversion code kept in this deposit (code/); the previous URL did not resolve
+
 1.0.4
   - Paper-match notes: internal tool names removed; no fact, value or verdict changed.
 
