@@ -1,6 +1,11 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
+  "title": "Bilateral motor-cortex fNIRS during left and right finger tapping and foot tapping (Bak et al. 2019)",
+  "description": "This dataset contains bilateral motor-cortex functional near-infrared spectroscopy (fNIRS) recordings from 30 healthy volunteers performing unilateral left and right finger tapping and foot tapping. Recordings were made with a Shimadzu LIGHTNIRS system. Each participant has one continuous recording with HbO and HbR channels and 75 task trials. It is a BIDS-NIRS (SNIRF) conversion of the public open-access release originally intended for classification of unilateral finger- and foot-tapping.",
+  "methods_description": "fNIRS was recorded with a three-wavelength continuous-wave multi-channel system (Shimadzu LIGHTNIRS; 8 sources, 8 detectors, 20 channels) at 13.33 Hz. Each trial was a 10 s task period of right finger, left finger, or foot tapping, marked by BBCI markers. Hemoglobin signals (HbO, HbR) are stored in mM·cm.",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
   "authors": {
     "Sujin Bak": {},
     "Jinwoo Park": {},
@@ -9,6 +14,28 @@
     },
     "Jichai Jeong": {}
   },
+  "keywords": [
+    {
+      "term": "fNIRS"
+    },
+    {
+      "term": "Near-Infrared Spectroscopy"
+    },
+    {
+      "term": "Motor Cortex",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D009044"
+    },
+    {
+      "term": "finger tapping"
+    },
+    {
+      "term": "foot tapping"
+    },
+    {
+      "term": "brain-computer interface"
+    }
+  ],
   "related_identifiers": [
     {
       "identifier": "10.6084/m9.figshare.9783755.v2",
@@ -36,45 +63,24 @@
       "relation_type": "References"
     }
   ],
-  "title": "Bilateral motor-cortex fNIRS during left and right finger tapping and foot tapping (Bak et al. 2019)",
-  "license": "CC-BY-4.0",
-  "dataset_type": "raw",
   "resource_type_general": "Dataset",
+  "resource_type_specific": "fNIRS Dataset",
   "modalities": [
     "nirs"
   ],
-  "resource_type_specific": "fNIRS Dataset",
   "sizes": [
-    "286 MB (31 files)"
+    "519 MB (33 files)"
   ],
   "formats": [
     ".json",
+    ".md",
+    ".png",
+    ".py",
+    ".sh",
     ".snirf",
-    ".tsv"
+    ".tsv",
+    ".txt",
+    ".zip"
   ],
-  "description": "This dataset contains continuous-wave fNIRS recordings from bilateral motor cortex of 30 healthy volunteers performing unilateral left and right finger tapping and foot tapping. Hemoglobin (HbO and HbR) signals from 20 channels were acquired at 13.33 Hz with a Shimadzu LIGHTNIRS system. This copy converts the public figshare release to BIDS-NIRS (SNIRF), with event markers for 2250 trials across the three task classes, to support fNIRS-based classification of motor tasks.",
-  "methods_description": "Recordings used a three-wavelength continuous-wave multi-channel fNIRS system (Shimadzu LIGHTNIRS) with eight sources and eight detectors, yielding 20 channels of HbO and HbR sampled at 13.33 Hz. Each participant had one continuous recording of about 2250 s with 10 s task periods of right finger, left finger, or foot tapping.",
-  "keywords": [
-    {
-      "term": "fNIRS"
-    },
-    {
-      "term": "finger tapping"
-    },
-    {
-      "term": "foot tapping"
-    },
-    {
-      "term": "Motor Cortex",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D009044"
-    },
-    {
-      "term": "brain-computer interface"
-    },
-    {
-      "term": "classification"
-    }
-  ],
-  "source_hash": "e86afc2e57f9d38ce71b1969fb4aa46f2b067360bf38bb9815fc620d90dac9a4"
+  "source_hash": "fcb1f69e276438118e7d7bfb82a98ab8f0e2e8cb6405f3da20df30d1cd04007e"
 }
