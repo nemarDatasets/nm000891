@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Bilateral motor-cortex fNIRS during left and right finger tapping and foot tapping (Bak et al. 2019)",
-  "description": "This dataset contains continuous-wave fNIRS recordings of bilateral motor cortex activity from 30 healthy volunteers performing unilateral left and right finger tapping and foot tapping. Data were acquired with a Shimadzu LIGHTNIRS system (20 channels, HbO and HbR) and are provided in BIDS-NIRS (SNIRF) format with trial events. The dataset was originally released to support classification of unilateral finger- and foot-tapping from fNIRS signals.",
-  "methods_description": "Recordings used a three-wavelength continuous-wave multi-channel fNIRS system (Shimadzu LIGHTNIRS; 8 sources, 8 detectors) sampled at 13.33 Hz. Each trial had a 2 s introduction, a 10 s task period and a 17-19 s inter-trial break. Each participant had one continuous 2250 s recording with 75 trials across right finger, left finger and foot tapping classes. Hemoglobin signals are in mM*cm.",
+  "description": "This dataset contains continuous-wave fNIRS recordings over bilateral motor cortex from 30 healthy volunteers performing unilateral left and right finger tapping and foot tapping. Data were acquired with a 20-channel Shimadzu LIGHTNIRS system at 13.33 Hz and include HbO and HbR signals with 75 trials per participant. This is a BIDS-NIRS (SNIRF) conversion of the public figshare release, intended for classification of unilateral limb movements in brain-computer interface research.",
+  "methods_description": "fNIRS was recorded with a three-wavelength continuous-wave multichannel system (Shimadzu LIGHTNIRS; eight sources, eight detectors, 20 channels) at 13.33 Hz. Each trial had a 2 s introduction, a 10 s task period (right finger, left finger, or foot tapping), and a 17-19 s inter-trial break. Hemoglobin changes (HbO/HbR) are provided in mM·cm.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -25,15 +25,15 @@
       "term": "foot tapping"
     },
     {
-      "term": "motor cortex"
+      "term": "Motor Cortex",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D009044"
     },
     {
       "term": "brain-computer interface"
     },
     {
-      "term": "Hemoglobins",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D006454"
+      "term": "classification"
     }
   ],
   "related_identifiers": [
@@ -82,5 +82,5 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "6f78688d5366649b9bcc9b5f2821027c27884a5414512eda74226c4dc44b0c5b"
+  "source_hash": "54fa982ac399c3a37f2642ddfe3ff7f3ff20f564592f217efd852950547cb8f1"
 }
