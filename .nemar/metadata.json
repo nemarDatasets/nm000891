@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Bilateral motor-cortex fNIRS during left and right finger tapping and foot tapping (Bak et al. 2019)",
-  "description": "A functional near-infrared spectroscopy (fNIRS) dataset recorded over bilateral motor cortex from 30 healthy volunteers performing unilateral right-finger, left-finger, and foot tapping. Recordings were made with a Shimadzu LIGHTNIRS system (20 channels, HbO and HbR, 13.33 Hz) and each participant has one continuous recording with 75 trials. The data are provided in BIDS-NIRS (SNIRF) format, converted from the public figshare release, and support classification of unilateral limb movements.",
-  "methods_description": "Hemoglobin concentration changes (HbO/HbR, in mM·cm) were recorded with a three-wavelength continuous-wave fNIRS system (Shimadzu LIGHTNIRS; 8 sources, 8 detectors; 20 channels) at 13.33 Hz. Each trial consisted of a 2 s introduction, a 10 s task period of right-finger, left-finger, or foot tapping, and a 17-19 s inter-trial break.",
+  "description": "This dataset contains continuous-wave fNIRS recordings of bilateral motor cortex activity from 30 healthy volunteers performing unilateral left and right finger tapping and foot tapping. Data were acquired with a Shimadzu LIGHTNIRS system (20 channels, HbO and HbR) and are provided in BIDS-NIRS (SNIRF) format with trial events. The dataset was originally released to support classification of unilateral finger- and foot-tapping from fNIRS signals.",
+  "methods_description": "Recordings used a three-wavelength continuous-wave multi-channel fNIRS system (Shimadzu LIGHTNIRS; 8 sources, 8 detectors) sampled at 13.33 Hz. Each trial had a 2 s introduction, a 10 s task period and a 17-19 s inter-trial break. Each participant had one continuous 2250 s recording with 75 trials across right finger, left finger and foot tapping classes. Hemoglobin signals are in mM*cm.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -19,24 +19,21 @@
       "term": "fNIRS"
     },
     {
-      "term": "Near-infrared spectroscopy"
-    },
-    {
-      "term": "Motor Cortex",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D009044"
-    },
-    {
       "term": "finger tapping"
     },
     {
       "term": "foot tapping"
     },
     {
+      "term": "motor cortex"
+    },
+    {
       "term": "brain-computer interface"
     },
     {
-      "term": "classification"
+      "term": "Hemoglobins",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D006454"
     }
   ],
   "related_identifiers": [
@@ -85,5 +82,5 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "0b1777fb3c4644767a0ebf2bfe978438f932fbc632c6031950451ff986b6181c"
+  "source_hash": "6f78688d5366649b9bcc9b5f2821027c27884a5414512eda74226c4dc44b0c5b"
 }
