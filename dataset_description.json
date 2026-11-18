@@ -28,5 +28,6 @@
       "URL": "https://figshare.com/articles/Open_access_fNIRS_dataset_for_classification_of_the_unilateral_finger-_and_foot-tapping/9783755"
     }
   ],
-  "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3390/electronics8121486)."
+  "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3390/electronics8121486).",
+  "Version": "1.0.8"
 }
