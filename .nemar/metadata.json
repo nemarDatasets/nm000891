@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Bilateral motor-cortex fNIRS during left and right finger tapping and foot tapping (Bak et al. 2019)",
-  "description": "This dataset contains bilateral motor-cortex functional near-infrared spectroscopy (fNIRS) recordings from 30 healthy volunteers performing unilateral left and right finger tapping and foot tapping. Recordings were made with a Shimadzu LIGHTNIRS system. Each participant has one continuous recording with HbO and HbR channels and 75 task trials. It is a BIDS-NIRS (SNIRF) conversion of the public open-access release originally intended for classification of unilateral finger- and foot-tapping.",
-  "methods_description": "fNIRS was recorded with a three-wavelength continuous-wave multi-channel system (Shimadzu LIGHTNIRS; 8 sources, 8 detectors, 20 channels) at 13.33 Hz. Each trial was a 10 s task period of right finger, left finger, or foot tapping, marked by BBCI markers. Hemoglobin signals (HbO, HbR) are stored in mM·cm.",
+  "description": "A functional near-infrared spectroscopy (fNIRS) dataset recorded over bilateral motor cortex from 30 healthy volunteers performing unilateral right-finger, left-finger, and foot tapping. Recordings were made with a Shimadzu LIGHTNIRS system (20 channels, HbO and HbR, 13.33 Hz) and each participant has one continuous recording with 75 trials. The data are provided in BIDS-NIRS (SNIRF) format, converted from the public figshare release, and support classification of unilateral limb movements.",
+  "methods_description": "Hemoglobin concentration changes (HbO/HbR, in mM·cm) were recorded with a three-wavelength continuous-wave fNIRS system (Shimadzu LIGHTNIRS; 8 sources, 8 detectors; 20 channels) at 13.33 Hz. Each trial consisted of a 2 s introduction, a 10 s task period of right-finger, left-finger, or foot tapping, and a 17-19 s inter-trial break.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -19,7 +19,7 @@
       "term": "fNIRS"
     },
     {
-      "term": "Near-Infrared Spectroscopy"
+      "term": "Near-infrared spectroscopy"
     },
     {
       "term": "Motor Cortex",
@@ -34,6 +34,9 @@
     },
     {
       "term": "brain-computer interface"
+    },
+    {
+      "term": "classification"
     }
   ],
   "related_identifiers": [
@@ -82,5 +85,5 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "fcb1f69e276438118e7d7bfb82a98ab8f0e2e8cb6405f3da20df30d1cd04007e"
+  "source_hash": "0b1777fb3c4644767a0ebf2bfe978438f932fbc632c6031950451ff986b6181c"
 }
