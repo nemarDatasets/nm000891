@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Bilateral motor-cortex fNIRS during left and right finger tapping and foot tapping (Bak et al. 2019)",
-  "description": "This dataset contains continuous-wave fNIRS recordings over bilateral motor cortex from 30 healthy volunteers performing unilateral left and right finger tapping and foot tapping. Each participant has one continuous recording of about 2250 s, with 75 trials per participant. Hemoglobin concentration changes (HbO/HbR) were recorded across 20 channels. This copy converts the public figshare release to BIDS-NIRS (SNIRF) for use in classification of unilateral limb movements.",
-  "methods_description": "fNIRS data were acquired with a three-wavelength continuous-wave multi-channel system (Shimadzu LIGHTNIRS, eight sources and eight detectors, 20 channels) at 13.33 Hz. Each trial had a 2 s introduction, a 10 s task period and a 17-19 s inter-trial break. Tasks were right finger tapping, left finger tapping and foot tapping. Hemoglobin values are in mM·cm.",
+  "title": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
+  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings from 30 healthy volunteers performing unilateral right-finger, left-finger and foot-tapping tasks. Bilateral motor-cortex activity was recorded with a 20-channel Shimadzu LIGHTNIRS system, and HbO and HbR signals are provided. The data are converted to BIDS-NIRS (SNIRF) and support classification of tapping movements in brain-computer interface research.",
+  "methods_description": "Recordings used a three-wavelength continuous-wave multi-channel fNIRS system (LIGHTNIRS, Shimadzu) with eight sources and eight detectors, sampled at 13.33 Hz. Each participant had one continuous recording of about 2250 s. Each trial had a 2 s introduction, a 10 s task period and a 17-19 s inter-trial break. Trial classes were right finger tapping, left finger tapping and foot tapping, with 75 trials per participant.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -19,22 +19,21 @@
       "term": "fNIRS"
     },
     {
-      "term": "motor cortex"
-    },
-    {
       "term": "finger tapping"
     },
     {
       "term": "foot tapping"
     },
     {
+      "term": "Motor Cortex",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D009044"
+    },
+    {
       "term": "brain-computer interface"
     },
     {
       "term": "classification"
-    },
-    {
-      "term": "Near-Infrared Spectroscopy"
     }
   ],
   "related_identifiers": [
@@ -81,7 +80,8 @@
     ".snirf",
     ".tsv",
     ".txt",
+    ".yml",
     ".zip"
   ],
-  "source_hash": "e30ebe9f0ff26e434c95da03297c6b27cb614918487b2c39dc9acbcc537a8615"
+  "source_hash": "cd9865ed4aed4f17a5c3a434ca18e9ad209c62136372f3d27e3fb62a45d70d2d"
 }
