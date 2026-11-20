@@ -1,3 +1,6 @@
+1.0.11
+  - dataset_description.json: EthicsApprovals added from the dataset's own paper (doi:10.3390/electronics8121486), quoted verbatim.
+
 1.0.10
   - Removed the remaining notes that described this dataset as unpublished (sourcedata/README); the licence of the source permits redistribution
 
