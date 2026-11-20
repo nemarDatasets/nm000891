@@ -1,5 +1,5 @@
 {
-  "Name": "Bilateral motor-cortex fNIRS during left and right finger tapping and foot tapping (Bak et al. 2019)",
+  "Name": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
