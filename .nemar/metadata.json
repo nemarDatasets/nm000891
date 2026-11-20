@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Bilateral motor-cortex fNIRS during left and right finger tapping and foot tapping (Bak et al. 2019)",
-  "description": "This dataset contains continuous-wave fNIRS recordings over bilateral motor cortex from 30 healthy volunteers performing unilateral right-finger tapping, left-finger tapping, and foot tapping. Data were acquired with a Shimadzu LIGHTNIRS system (20 channels, HbO and HbR, 13.33 Hz) and are provided as a BIDS-NIRS (SNIRF) conversion of the public figshare release. It is intended for studying and classifying motor-task-related hemodynamic activity.",
-  "methods_description": "Recordings used a three-wavelength continuous-time multi-channel fNIRS system (Shimadzu LIGHTNIRS) with eight sources and eight detectors. Each trial comprised a 2 s introduction, a 10 s task period, and a 17-19 s inter-trial break. Each participant has one continuous recording of about 2250 s, with trials marked as right finger, left finger, or foot tapping.",
+  "description": "This dataset contains continuous-wave fNIRS recordings over bilateral motor cortex from 30 healthy volunteers performing unilateral left and right finger tapping and foot tapping. Each participant has one continuous recording of about 2250 s, with 75 trials per participant. Hemoglobin concentration changes (HbO/HbR) were recorded across 20 channels. This copy converts the public figshare release to BIDS-NIRS (SNIRF) for use in classification of unilateral limb movements.",
+  "methods_description": "fNIRS data were acquired with a three-wavelength continuous-wave multi-channel system (Shimadzu LIGHTNIRS, eight sources and eight detectors, 20 channels) at 13.33 Hz. Each trial had a 2 s introduction, a 10 s task period and a 17-19 s inter-trial break. Tasks were right finger tapping, left finger tapping and foot tapping. Hemoglobin values are in mM·cm.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -19,9 +19,7 @@
       "term": "fNIRS"
     },
     {
-      "term": "Motor Cortex",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D009044"
+      "term": "motor cortex"
     },
     {
       "term": "finger tapping"
@@ -33,7 +31,10 @@
       "term": "brain-computer interface"
     },
     {
-      "term": "hemodynamic response"
+      "term": "classification"
+    },
+    {
+      "term": "Near-Infrared Spectroscopy"
     }
   ],
   "related_identifiers": [
@@ -82,5 +83,5 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "d7de0166ebfcabcba87d23b3e39e6f4de3c209e8f6497b11fc42ff5ad691b91f"
+  "source_hash": "e30ebe9f0ff26e434c95da03297c6b27cb614918487b2c39dc9acbcc537a8615"
 }
