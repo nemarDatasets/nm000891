@@ -1,3 +1,5 @@
+1.0.12 2026-11-28
+  - DatasetType set to derivative: the release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes, not measured light intensities. GeneratedBy now states what the source says about how the values were produced; README section 'Dataset type: derivative' added. No data file changed.
 1.0.11
   - dataset_description.json: EthicsApprovals added from the dataset's own paper (doi:10.3390/electronics8121486), quoted verbatim.
 

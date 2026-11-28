@@ -1,7 +1,7 @@
 {
   "Name": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
   "BIDSVersion": "1.10.0",
-  "DatasetType": "raw",
+  "DatasetType": "derivative",
   "License": "CC-BY-4.0",
   "Authors": [
     "Sujin Bak",
@@ -16,6 +16,10 @@
   ],
   "GeneratedBy": [
     {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. Processing not described by the source: neither the repository record nor the files of the release say how these values were produced from the measured intensities. Source format as read by the converter: signal tables."
+    },
+    {
       "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
       "Version": "a4118ef952",
       "CodeURL": "https://github.com/nemarDatasets/nm000891/tree/main/code",
@@ -29,7 +33,7 @@
     }
   ],
   "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3390/electronics8121486).",
-  "Version": "1.0.11",
+  "Version": "1.0.12",
   "EthicsApprovals": [
     "Korea University Institutional Review Board (KUIRB-2019-0254-01)"
   ]
