@@ -34,7 +34,6 @@ NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SN
 - signal tables were written to SNIRF 1.1. Hemoglobin columns became processed channels (SNIRF dataType 99999 with dataTypeLabel HbO/HbR; BIDS types NIRSCWHBO/NIRSCWHBR); values are unchanged. The tables carry no probe pair list, so source/detector indices are the channel numbers of the export (S<k>_D<k>), not optode identities; no positions are stored (optodes n/a). Event codes from the marker (or Task) column became stim groups.
 - Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
-- 30 of 30 converted files open with mne.io.read_raw_snirf (MNE-Python).
 - Notes from the readers: channel names carry channel numbers only (no source/detector pairs): source/detector indices are the release's channel numbers (nfo.clab 'Ch<kk>oxy' / 'Ch<kk>deoxy' (channels 01-20; no source/detector pairs in the release)); fs 13.3333 Hz from nfo.fs; hemoglobin values are in mM.cm (concentration x path length) as released (stated by the data release (every 'fNIRS NN.mat': dat.yUnit)); SNIRF dataUnit left out because SNIRF/MNE have no such unit; channels.tsv units states it; probe wavelengths [780.0, 805.0, 830.0] nm (hemoglobin-only source file) from from the device specification, not the dataset (https://doi.org/10.3389/fninf.2018.00005 (Shin et al. 2018, same group and same LIGHTNIRS device, Materials and methods > Preprocessing); https://www.neurospec.); stimulus names mapped to one spelling per trigger code (dataset config trial_type_map).
 
 ## Data provenance
@@ -51,7 +50,6 @@ Acquisition facts that the recording files do not state, with where each value c
 | Channel layout | BBCI toolbox MATLAB export: variables ch1..ch40 (one continuous vector per ch... | release zip fNIRS data.zip, 'fNIRS 01.mat'..'fNIRS 30.mat' (inspected in Job g3c-f9198932-insp2) | fNIRS 01.mat: 40 vectors ch1..ch40 of 30003 samples; nfo.T 30003; mrk.time (75,) ms; mrk.className ['RIGHT', 'LEFT', 'FOOT'] | stated |
 
 - Flag: Wavelengths (nm) not stated by the release or its paper; the value comes from the device specification, a software convention or a test on the data (see Confidence), not from the dataset.
-- Hemoglobin values are in mM.cm (concentration change x optical path length), as released. SNIRF has no dataUnit for this, so the SNIRF files carry none and mne.io.read_raw_snirf reads the values unscaled; channels.tsv states mM.cm. To get a concentration change, divide by the path length (source-detector distance x DPF): paper figure 3/4 captions: 'The X- and Y-axes units are ms and mM·cm, respectively.'.
 - Wavelengths (nm): this release's paper (doi:10.3390/electronics8121486) only says 'a three-wavelength continuous-time multi-channel fNIRS system (LIGHTNIRS, Shimadzu, Kyoto, Japan)'; the Shimadzu specification page lists '3-wavelength near-infrared semiconductor lasers' without nm. Files hold HbO/HbR only; the wavelengths fill the SNIRF probe
 
 ## Optode positions
@@ -86,3 +84,6 @@ Acquisition facts that the recording files do not state, with where each value c
 - Agrees (0): none of the checked facts.
 - Filled in from the repository record (0): no BIDS metadata field.
 - Disagrees (0): nothing.
+## SNIRF container notes
+- Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered.
+- All 30 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.

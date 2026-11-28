@@ -51,5 +51,6 @@
       "Source": "release zip fNIRS data.zip, 'fNIRS 01.mat'..'fNIRS 30.mat' (inspected in Job g3c-f9198932-insp2)",
       "Quote": "fNIRS 01.mat: 40 vectors ch1..ch40 of 30003 samples; nfo.T 30003; mrk.time (75,) ms; mrk.className ['RIGHT', 'LEFT', 'FOOT']"
     }
-  }
+  },
+  "SNIRFContainerNotes": "Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered."
 }
