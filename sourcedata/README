@@ -1,6 +1,6 @@
 # sourcedata of this NEMAR copy
 
-## figshare_9783755/: the original release, exactly as downloaded
+## figshare_9783755/: selected provenance and metadata files from the source release
 
 - Source: figshare figshare:9783755, DOI https://doi.org/10.6084/m9.figshare.9783755.v2, URL https://figshare.com/articles/Open_access_fNIRS_dataset_for_classification_of_the_unilateral_finger-_and_foot-tapping/9783755
 - Title (repository metadata): Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping
@@ -17,3 +17,6 @@ Every original file was screened (archives and office files member by member, HD
 - Dates and times: 1 included files contain date strings (acquisition dates/times as released by the authors). They are kept unchanged in sourcedata; the BIDS files of this copy carry no recording dates.
 - The BIDS validator does not read sourcedata/.
 
+## Omitted source files (2026-12-02)
+
+- Removed download receipt DL_DONE and omitted redundant unscreened archive 'fNIRS data.zip' from sourcedata/figshare_9783755/ (all 30 converted BIDS SNIRF recordings are preserved signal-identically; original archive remains at https://doi.org/10.6084/m9.figshare.9783755.v2).

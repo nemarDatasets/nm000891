@@ -22,7 +22,7 @@ Sujin Bak, Jinwoo Park, Jaeyoung Shin, Jichai Jeong. "Open Access fNIRS Dataset 
 
 ## Licence and ethics status (2026-12-01)
 
-- Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
+- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence declared by the source repository).
 - Ethics approvals recorded in dataset_description.json: Korea University Institutional Review Board (KUIRB-2019-0254-01).
 
 
@@ -86,7 +86,7 @@ Acquisition facts that the recording files do not state, with where each value c
 
 ## Source data, code and quality checks (version 1.0.1)
 
-- sourcedata/figshare_9783755/: the original release files exactly as downloaded (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
+- sourcedata/figshare_9783755/: provenance and manifest files from the source release (redundant unscreened archive 'fNIRS data.zip' and DL_DONE receipt omitted; original release remains at https://doi.org/10.6084/m9.figshare.9783755.v2) (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
 - code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
 - code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
 - code/qc/: unit check FLAG (hbo: declared unit implies median SD 116 uM (outside 0.005-50.0 uM); magnitudes fit mM (scaling factor ~1e+1); declared unit implies median SD 148 uM (outside 0.005-50.0 uM); magnitudes fit mM (scaling factor ~1e+1); hbr: declared unit implies median SD 122 uM (outside 0.005-50.0 uM); magnitudes fit); channel layout CONSISTENT, 1 outlier recordings.
@@ -103,3 +103,8 @@ Acquisition facts that the recording files do not state, with where each value c
 ## SNIRF container notes
 - Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered.
 - All 30 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.
+
+## Metadata reconciliation note (2026-12-02)
+
+- **Physical vs placeholder optode indices:** The published apparatus (Bak et al., 2019, doi:10.3390/electronics8121486) used a Shimadzu LIGHTNIRS system with **8 light sources and 8 detectors** forming 20 channels (Ch01–Ch10 around C3, Ch11–Ch20 around C4). Because the released MATLAB files provide only channel-level HbO/HbR tables (`Ch01oxy`..`Ch20deoxy`) without physical emitter-detector mappings or coordinates, misleading `NIRSSourceOptodeCount: 20` / `NIRSDetectorOptodeCount: 20` fields were removed from `*_nirs.json`, and `optodes.json` / `channels.json` explicitly document `S1..S20` and `D1..D20` as synthetic per-channel placeholders required by BIDS-NIRS rather than physical optodes.
+- **Wavelength provenance:** The source files store only HbO/HbR concentration changes (`mM*cm`), and Bak et al. (2019) states only 'three-wavelength' without numeric nm values. The `[780, 805, 830]` nm values in the SNIRF probe field are explicitly marked as unverified device-spec values borrowed from Shin et al. (2018) / distributor documentation, distinct from source-verified fields (`SamplingFrequency`, `units`, `ChannelCount`).

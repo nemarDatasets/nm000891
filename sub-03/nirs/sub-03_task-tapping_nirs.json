@@ -2,8 +2,6 @@
   "TaskName": "tapping",
   "SamplingFrequency": 13.3333,
   "NIRSChannelCount": 40,
-  "NIRSSourceOptodeCount": 20,
-  "NIRSDetectorOptodeCount": 20,
   "RecordingDuration": 2250.3,
   "RecordingType": "continuous",
   "Manufacturer": "Shimadzu",
@@ -15,10 +13,11 @@
         805,
         830
       ],
-      "Confidence": "device-spec",
+      "Confidence": "device-spec-unverified-in-source",
       "Source": "https://doi.org/10.3389/fninf.2018.00005 (Shin et al. 2018, same group and same LIGHTNIRS device, Materials and methods > Preprocessing); https://www.neurospec.com/products/lightnirs (distributor page)",
       "Quote": "ΔOD is the change in the detected OD at the wavelength provided in the subscript (780, 805, or 830 nm); distributor: 'The three-wavelength technology (780, 805, and 830 nm) in LIGHTNIRS'",
-      "Note": "this release's paper (doi:10.3390/electronics8121486) only says 'a three-wavelength continuous-time multi-channel fNIRS system (LIGHTNIRS, Shimadzu, Kyoto, Japan)'; the Shimadzu specification page lists '3-wavelength near-infrared semiconductor lasers' without nm. Files hold HbO/HbR only; the wavelengths fill the SNIRF probe"
+      "Note": "NOT verified in the source recording files (fNIRS 01.mat..fNIRS 30.mat hold HbO/HbR concentration changes only) or in Bak et al. (2019, doi:10.3390/electronics8121486), which specifies only a 'three-wavelength' Shimadzu LIGHTNIRS system. The values [780, 805, 830] nm are borrowed from Shin et al. (2018, doi:10.3389/fninf.2018.00005) and LIGHTNIRS distributor specs solely to satisfy the SNIRF probe wavelengths schema field.",
+      "VerifiedInSourceRecording": false
     },
     "sampling_frequency": {
       "Value": 13.333333333333334,
@@ -52,5 +51,6 @@
       "Quote": "fNIRS 01.mat: 40 vectors ch1..ch40 of 30003 samples; nfo.T 30003; mrk.time (75,) ms; mrk.className ['RIGHT', 'LEFT', 'FOOT']"
     }
   },
-  "SNIRFContainerNotes": "Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered."
+  "SNIRFContainerNotes": "Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered.",
+  "OptodeLayoutNote": "Physical montage reported in Bak et al. (2019, doi:10.3390/electronics8121486): 8 light sources (Tx) and 8 detectors (Rx) forming 20 source-detector measurement channels (Ch01-Ch10 around C3, Ch11-Ch20 around C4; 30 mm separation). Because the released MATLAB files (Ch01oxy..Ch20deoxy) do not encode physical emitter-detector pairings or optode coordinates, optodes.tsv and channels.tsv use synthetic per-channel placeholder indices (S1..S20, D1..D20) required by BIDS-NIRS; these placeholders represent channel numbers 1-20, not 20 physical sources and 20 physical detectors."
 }
