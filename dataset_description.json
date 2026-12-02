@@ -28,12 +28,12 @@
   ],
   "SourceDatasets": [
     {
-      "DOI": "doi:10.6084/m9.figshare.9783755.v2",
+      "DOI": "10.6084/m9.figshare.9783755.v2",
       "URL": "https://figshare.com/articles/Open_access_fNIRS_dataset_for_classification_of_the_unilateral_finger-_and_foot-tapping/9783755"
     }
   ],
   "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3390/electronics8121486).",
-  "Version": "1.0.13",
+  "Version": "1.0.14",
   "EthicsApprovals": [
     "Korea University Institutional Review Board (KUIRB-2019-0254-01)"
   ]
