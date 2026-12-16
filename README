@@ -7,7 +7,7 @@ NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SN
 
 ## Citation and contact
 
-Sujin Bak, Jinwoo Park, Jaeyoung Shin, Jichai Jeong. "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping". https://figshare.com/articles/Open_access_fNIRS_dataset_for_classification_of_the_unilateral_finger-_and_foot-tapping/9783755. This deposit is a signal-identical BIDS conversion of that release.
+Sujin Bak, Jinwoo Park, Jaeyoung Shin, Jichai Jeong. "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping". https://figshare.com/articles/Open_access_fNIRS_dataset_for_classification_of_the_unilateral_finger-_and_foot-tapping/9783755. This deposit is a converted from upstream recordings BIDS conversion of that release.
 
 ## Source
 
@@ -28,7 +28,7 @@ Sujin Bak, Jinwoo Park, Jaeyoung Shin, Jichai Jeong. "Open Access fNIRS Dataset 
 
 ## At a glance
 
-- 30 participant(s); 30 SNIRF recording(s); task(s): tapping; device (sidecar): Shimadzu LIGHTNIRS; sampling 13.3333 Hz (conversion is signal-identical; details in Conversion below).
+- 30 participant(s); 30 SNIRF recording(s); task(s): tapping; device (sidecar): Shimadzu LIGHTNIRS; sampling 13.3333 Hz (conversion is converted from upstream recordings; details in Conversion below).
 
 ## Contents of this copy
 
