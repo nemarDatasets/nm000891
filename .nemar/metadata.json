@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
-  "description": "This dataset provides functional near-infrared spectroscopy (fNIRS) recordings from 30 healthy volunteers performing unilateral right-hand finger tapping, left-hand finger tapping, and foot tapping. It was released to support classification of motor-related brain activation. The data are oxygenated and deoxygenated hemoglobin concentration changes recorded with a Shimadzu LIGHTNIRS system at 13.33 Hz. This copy is a signal-identical BIDS-NIRS (SNIRF) conversion of the original figshare release.",
-  "methods_description": "Data were recorded with a three-wavelength continuous-wave multi-channel fNIRS system (Shimadzu LIGHTNIRS) with eight sources and eight detectors, giving 20 channels. Each participant has one continuous recording of about 2250 s sampled at 13.33 Hz. HbO and HbR concentration changes are stored in mM·cm, unchanged from the release.",
+  "description": "An open-access fNIRS dataset of 30 healthy volunteers performing unilateral finger-tapping and foot-tapping, recorded with a 20-channel Shimadzu LIGHTNIRS system at 13.33 Hz. The release provides oxygenated and deoxygenated haemoglobin concentration changes, converted to BIDS-NIRS (SNIRF) format. It is intended for developing and benchmarking classification of motor-task-related brain activation.",
+  "methods_description": "fNIRS was recorded with a three-wavelength continuous-wave multi-channel LIGHTNIRS system (Shimadzu) with eight sources and eight detectors, giving 20 channels. Each participant has one continuous recording of about 2250 s with right-hand, left-hand and foot tapping events. HbO and HbR values are released as concentration times path length (mM*cm) and were converted to SNIRF unchanged.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -31,10 +31,12 @@
       "term": "brain-computer interface"
     },
     {
-      "term": "hemoglobin"
+      "term": "classification"
     },
     {
-      "term": "classification"
+      "term": "Hemoglobins",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D006454"
     }
   ],
   "related_identifiers": [
@@ -73,6 +75,7 @@
     "805 MB (63 files)"
   ],
   "formats": [
+    ".html",
     ".json",
     ".md",
     ".py",
@@ -80,8 +83,7 @@
     ".snirf",
     ".tsv",
     ".txt",
-    ".yml",
-    ".zip"
+    ".yml"
   ],
-  "source_hash": "fd889a6b777ac5f9395c03d8595b24daf75dc8b589e6767cb8385925903580ee"
+  "source_hash": "fb95b93fe4f0fd627be81a17d809f6c6587ecf79a856c00e09a1f0d6817a8784"
 }
