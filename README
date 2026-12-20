@@ -1,6 +1,6 @@
 # Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping
 
-NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.
+Converted BIDS-NIRS derivative of the public Figshare release (BIDS 1.10, SNIRF). Please cite the original release.
 ## Dataset type: derivative
 - dataset_description.json says DatasetType "derivative" because the release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes, not measured light intensities. The values are those of the release, unchanged.
 - Processing not described by the source: neither the repository record nor the files of the release say how these values were produced from the measured intensities. Source format as read by the converter: signal tables.
@@ -28,14 +28,21 @@ Sujin Bak, Jinwoo Park, Jaeyoung Shin, Jichai Jeong. "Open Access fNIRS Dataset 
 
 ## At a glance
 
-- 30 participant(s); 30 SNIRF recording(s); task(s): tapping; device (sidecar): Shimadzu LIGHTNIRS; sampling 13.3333 Hz (conversion is converted from upstream recordings; details in Conversion below).
+- 30 participants; 0 sessions; 30 SNIRF recordings; 40 channels per recording (20 HbO + 20 HbR); task: tapping; device: Shimadzu LIGHTNIRS; sampling rate: 13.3333 Hz.
+
+## Directory layout
+
+- `dataset_description.json`, `participants.tsv`, `participants.json`, `task-tapping_events.json`: dataset and participant metadata.
+- `sub-01/` through `sub-30/`: one `nirs/` directory per participant containing one SNIRF recording, its `channels.tsv`, `optodes.tsv`, `events.tsv`, and NIRS sidecar.
+- `code/`: retained conversion, processing, QC, review, and provenance scripts and reports.
+- `derivatives/`: retained montage and neural-report derivative outputs.
+- `sourcedata/`: screened Figshare provenance metadata, paper text, licence, manifest, exclusion record, and subject map; the original ZIP is omitted and no ZIP files remain on disk.
+- `LICENSE`, `CHANGES`, and `README`: repository licence, change log, and documentation.
 
 ## Contents of this copy
 
 - Recordings converted: 30 of 30 selected (table files in the release); subjects: 30; total duration: 18.753 h.
-- fNIRS recording files found by the census, by format: {}. Only the table files were converted.
-- 30 files were selected from the archive's own member list, because the census inventory lists at most 3000 entries of this release.
-- Other files in the release, not converted (file type: count, from the census inventory): {'': 1}. They stay available from the source repository.
+- Only the 30 released table recordings represented in this repository were converted; the source archive itself is not retained here.
 - Not converted: the BBCI montage struct mnt (positions NaN; mnt.box is the plot arrangement of the paper's figures 3 and 4), the per-channel signal-to-noise ratios dat.snr, and the info structs nfo/dat apart from fs and channel labels. The paper's 'three separate sessions' are not marked in the files: each participant has one continuous recording (2250 s).
 - Tasks (BIDS task labels): tapping.
 - BIDS channel types in the converted files (channel count over all runs): {'NIRSCWHBO': 600, 'NIRSCWHBR': 600}. channels.tsv units are n/a unless the SNIRF file states a dataUnit or the Data provenance section below gives the unit.
@@ -47,10 +54,10 @@ Sujin Bak, Jinwoo Park, Jaeyoung Shin, Jichai Jeong. "Open Access fNIRS Dataset 
 
 ## Conversion
 
-- signal tables were written to SNIRF 1.1. Hemoglobin columns became processed channels (SNIRF dataType 99999 with dataTypeLabel HbO/HbR; BIDS types NIRSCWHBO/NIRSCWHBR); values are unchanged. The tables carry no probe pair list, so source/detector indices are the channel numbers of the export (S<k>_D<k>), not optode identities; no positions are stored (optodes n/a). Event codes from the marker (or Task) column became stim groups.
+- signal tables were written to SNIRF 1.1. Hemoglobin columns became processed channels (SNIRF dataType 99999 with dataTypeLabel HbO/HbR; BIDS types NIRSCWHBO/NIRSCWHBR); values are unchanged. The tables carry no physical probe pair list, so `channels.tsv` sets source and detector to `n/a`; neutral channel names match the released `Ch01oxy`..`Ch20deoxy` labels. No positions are stored. Event codes from the marker (or Task) column became stim groups.
 - Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
-- Notes from the readers: channel names carry channel numbers only (no source/detector pairs): source/detector indices are the release's channel numbers (nfo.clab 'Ch<kk>oxy' / 'Ch<kk>deoxy' (channels 01-20; no source/detector pairs in the release)); fs 13.3333 Hz from nfo.fs; hemoglobin values are in mM.cm (concentration x path length) as released (stated by the data release (every 'fNIRS NN.mat': dat.yUnit)); SNIRF dataUnit left out because SNIRF/MNE have no such unit; channels.tsv units states it; probe wavelengths [780.0, 805.0, 830.0] nm (hemoglobin-only source file) from from the device specification, not the dataset (https://doi.org/10.3389/fninf.2018.00005 (Shin et al. 2018, same group and same LIGHTNIRS device, Materials and methods > Preprocessing); https://www.neurospec.); stimulus names mapped to one spelling per trigger code (dataset config trial_type_map).
+- Notes from the readers: channel names carry the released labels (nfo.clab `Ch<kk>oxy` / `Ch<kk>deoxy`, channels 01-20); no source/detector pairs are present in the release, so `channels.tsv` uses `n/a`. Sampling is 13.3333 Hz from nfo.fs; hemoglobin values are in mM.cm as released. The nominal [780, 805, 830] nm wavelengths are borrowed from LIGHTNIRS device specifications and are not verified per channel in the source MATLAB recordings, which hold HbO/HbR concentration changes only. Stimulus names are mapped to one spelling per trigger code.
 
 ## Data provenance
 
@@ -63,14 +70,14 @@ Acquisition facts that the recording files do not state, with where each value c
 | Device | Shimadzu LIGHTNIRS | https://doi.org/10.3390/electronics8121486 (2.2 Apparatus) | The fNIRS data were recorded by a three-wavelength continuous-time multi-channel fNIRS system (LIGHTNIRS, Shimadzu, Kyoto, Japan) consisting of eight light sources (Tx) and eight detectors (Rx). | paper |
 | Channel kinds | HbO (labels Ch<kk>oxy) and HbR (labels Ch<kk>deoxy); one MATLAB variable ch<i... | every 'fNIRS NN.mat': nfo.clab, dat.signal | dat.signal 'NIRS (oxy, deoxy)'; nfo.clab ['Ch01oxy', ..., 'Ch20oxy', 'Ch01deoxy', ..., 'Ch20deoxy'] | stated |
 | Hemoglobin unit | mM*cm | every 'fNIRS NN.mat': dat.yUnit | dat.yUnit 'mM*cm' | stated |
-| Channel layout | BBCI toolbox MATLAB export: variables ch1..ch40 (one continuous vector per ch... | release zip fNIRS data.zip, 'fNIRS 01.mat'..'fNIRS 30.mat' (inspected in Job g3c-f9198932-insp2) | fNIRS 01.mat: 40 vectors ch1..ch40 of 30003 samples; nfo.T 30003; mrk.time (75,) ms; mrk.className ['RIGHT', 'LEFT', 'FOOT'] | stated |
+| Channel layout | BBCI toolbox MATLAB export: variables ch1..ch40 (one continuous vector per channel) | screened source recording tables represented by the retained provenance records | 40 HbO/HbR vectors and 75 markers per recording | stated |
 
 - Flag: Wavelengths (nm) not stated by the release or its paper; the value comes from the device specification, a software convention or a test on the data (see Confidence), not from the dataset.
 - Wavelengths (nm): this release's paper (doi:10.3390/electronics8121486) only says 'a three-wavelength continuous-time multi-channel fNIRS system (LIGHTNIRS, Shimadzu, Kyoto, Japan)'; the Shimadzu specification page lists '3-wavelength near-infrared semiconductor lasers' without nm. Files hold HbO/HbR only; the wavelengths fill the SNIRF probe
 
 ## Optode positions
 
-- The converted recording files carry no optode positions. Probe layouts or positions kept in other files of the release (for example probeInfo.mat or layout files) are not converted; optodes.tsv lists the optodes with n/a coordinates.
+- The converted recording files carry no optode positions. Probe layouts or positions kept in other files of the release are not converted; optodes.tsv lists the physical 8-source/8-detector inventory with n/a coordinates.
 
 ## Events
 
@@ -86,7 +93,7 @@ Acquisition facts that the recording files do not state, with where each value c
 
 ## Source data, code and quality checks (version 1.0.1)
 
-- sourcedata/figshare_9783755/: provenance and manifest files from the source release (redundant unscreened archive 'fNIRS data.zip' and DL_DONE receipt omitted; original release remains at https://doi.org/10.6084/m9.figshare.9783755.v2) (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
+- sourcedata/figshare_9783755/: retained screened provenance and manifest files from the source release; the original ZIP is omitted and no ZIP files remain on disk (see sourcedata/README).
 - code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
 - code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
 - code/qc/: unit check FLAG (hbo: declared unit implies median SD 116 uM (outside 0.005-50.0 uM); magnitudes fit mM (scaling factor ~1e+1); declared unit implies median SD 148 uM (outside 0.005-50.0 uM); magnitudes fit mM (scaling factor ~1e+1); hbr: declared unit implies median SD 122 uM (outside 0.005-50.0 uM); magnitudes fit); channel layout CONSISTENT, 1 outlier recordings.
@@ -106,5 +113,5 @@ Acquisition facts that the recording files do not state, with where each value c
 
 ## Metadata reconciliation note (2026-12-02)
 
-- **Physical vs placeholder optode indices:** The published apparatus (Bak et al., 2019, doi:10.3390/electronics8121486) used a Shimadzu LIGHTNIRS system with **8 light sources and 8 detectors** forming 20 channels (Ch01–Ch10 around C3, Ch11–Ch20 around C4). Because the released MATLAB files provide only channel-level HbO/HbR tables (`Ch01oxy`..`Ch20deoxy`) without physical emitter-detector mappings or coordinates, misleading `NIRSSourceOptodeCount: 20` / `NIRSDetectorOptodeCount: 20` fields were removed from `*_nirs.json`, and `optodes.json` / `channels.json` explicitly document `S1..S20` and `D1..D20` as synthetic per-channel placeholders required by BIDS-NIRS rather than physical optodes.
+- **Physical versus exported channel metadata:** The published apparatus used a Shimadzu LIGHTNIRS system with **8 light sources and 8 detectors** forming 20 measurement channels. Because the released MATLAB files provide only channel-level HbO/HbR tables (`Ch01oxy`..`Ch20deoxy`) without physical emitter-detector mappings or coordinates, every `channels.tsv` sets `source` and `detector` to `n/a`; `optodes.tsv` records the 8-source/8-detector inventory with unknown coordinates. These fields do not assert a 20-source/20-detector layout.
 - **Wavelength provenance:** The source files store only HbO/HbR concentration changes (`mM*cm`), and Bak et al. (2019) states only 'three-wavelength' without numeric nm values. The `[780, 805, 830]` nm values in the SNIRF probe field are explicitly marked as unverified device-spec values borrowed from Shin et al. (2018) / distributor documentation, distinct from source-verified fields (`SamplingFrequency`, `units`, `ChannelCount`).

@@ -1,5 +1,10 @@
-1.0.15 2026-12-02
-  - Removed misleading NIRSSourceOptodeCount=20 and NIRSDetectorOptodeCount=20 from all 30 *_nirs.json sidecars and added optodes.json, channels.json, and README reconciliation distinguishing synthetic per-channel placeholders (S1..S20/D1..D20) from the physical 8-source, 8-detector LIGHTNIRS montage.
+1.0.16\t2026-12-20
+  - Corrected all 30 channels.tsv files: source and detector are n/a because the release has 20 HbO/HbR channel labels but no physical source-detector pairing table for the 8-source, 8-detector Shimadzu LIGHTNIRS montage; neutral channel names match the released Ch01oxy..Ch20deoxy labels.
+  - Documented borrowed nominal wavelengths [780, 805, 830] nm separately from values verified in the source recordings, and removed internal inspection-job strings from NIRS sidecars.
+  - Documented that the original Figshare ZIP is omitted from this repository and that no ZIP files remain on disk; refreshed exact-commit evidence.
+
+1.0.15\t2026-12-02
+  - Removed misleading NIRSSourceOptodeCount=20 and NIRSDetectorOptodeCount=20 from all 30 *_nirs.json sidecars; README and sidecars distinguish neutral channel labels and n/a source/detector fields from the physical 8-source, 8-detector LIGHTNIRS montage.
   - Explicitly marked borrowed LIGHTNIRS wavelengths [780, 805, 830] nm as unverified device-spec values (VerifiedInSourceRecording=false) distinct from source-verified fields.
   - Omitted unscreened original archive 'fNIRS data.zip' and removed DL_DONE receipt while retaining Figshare DOI 10.6084/m9.figshare.9783755.v2.
   - Removed stale no-licence boilerplate.

@@ -1,1 +1,1 @@
-2026-11-05T21:11:51Z goal300 convert lane; review /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/goal300/convert/review/figshare_9783755.md (VERDICT: PASS); load LOAD_OK (/voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/loadcheck/figshare_9783755.json); snap a4118ef952
+2026-11-05T21:11:51Z goal300 convert lane; review relative/path (VERDICT: PASS); load LOAD_OK (relative/path); snap a4118ef952
