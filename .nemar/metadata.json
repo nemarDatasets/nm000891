@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
-  "description": "An open-access fNIRS dataset of 30 healthy volunteers performing unilateral finger-tapping and foot-tapping, recorded with a 20-channel Shimadzu LIGHTNIRS system at 13.33 Hz. The release provides oxygenated and deoxygenated haemoglobin concentration changes, converted to BIDS-NIRS (SNIRF) format. It is intended for developing and benchmarking classification of motor-task-related brain activation.",
-  "methods_description": "fNIRS was recorded with a three-wavelength continuous-wave multi-channel LIGHTNIRS system (Shimadzu) with eight sources and eight detectors, giving 20 channels. Each participant has one continuous recording of about 2250 s with right-hand, left-hand and foot tapping events. HbO and HbR values are released as concentration times path length (mM*cm) and were converted to SNIRF unchanged.",
+  "description": "This dataset provides functional near-infrared spectroscopy (fNIRS) recordings from 30 healthy volunteers performing unilateral finger- and foot-tapping tasks. Data were acquired with a Shimadzu LIGHTNIRS system at 13.33 Hz and consist of oxygenated and deoxygenated hemoglobin concentration changes across 20 channels. This BIDS-NIRS (SNIRF) derivative converts the public figshare release, with values left unchanged, to support classification and brain-computer interface research.",
+  "methods_description": "fNIRS data were recorded with a three-wavelength continuous-wave multi-channel system (LIGHTNIRS, Shimadzu) with eight sources and eight detectors. Each participant has one continuous recording of about 2250 s sampled at 13.3333 Hz. The release contains HbO and HbR concentration changes (mM*cm) for 20 channels, with task event markers for tapping conditions.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -19,6 +19,11 @@
       "term": "fNIRS"
     },
     {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+    },
+    {
       "term": "finger tapping"
     },
     {
@@ -31,12 +36,7 @@
       "term": "brain-computer interface"
     },
     {
-      "term": "classification"
-    },
-    {
-      "term": "Hemoglobins",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D006454"
+      "term": "hemoglobin"
     }
   ],
   "related_identifiers": [
@@ -85,5 +85,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "fb95b93fe4f0fd627be81a17d809f6c6587ecf79a856c00e09a1f0d6817a8784"
+  "source_hash": "63e95aad6f6206164d06c9cd4907c8088a2db4d2d950659a5d412eb743b87e74"
 }
