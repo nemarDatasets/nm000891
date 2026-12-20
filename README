@@ -86,7 +86,7 @@ Acquisition facts that the recording files do not state, with where each value c
 
 ## Known gaps
 
-- Channels are named Ch01..Ch20 (oxy/deoxy); the release gives no source/detector pairs and no optode positions (mnt.x / mnt.y / mnt.pos_3d are NaN), so source and detector indices are the channel numbers. Paper: 8 sources and 8 detectors, 'Ch01-10 and Ch11-20 are located around C3 (Ch09) and C4 (Ch18), respectively', 30 mm source-detector distance.
+- Channels are named Ch01..Ch20 (oxy/deoxy); the release gives no source/detector pairs and no optode positions (mnt.x / mnt.y / mnt.pos_3d are NaN), so channels.tsv uses n/a for both source and detector. Paper: 8 sources and 8 detectors, 'Ch01-10 and Ch11-20 are located around C3 (Ch09) and C4 (Ch18), respectively', 30 mm source-detector distance.
 - Hb values are concentration x path length (mM*cm, stated by the files and the paper's figure captions), which SNIRF / MNE cannot express: the unit is stated in channels.tsv and the sidecar, values as released.
 - Wavelengths 780/805/830 nm are not stated by this release or its paper (only 'three-wavelength'); they are taken from the same group's LIGHTNIRS paper (device-spec).
 - Values are zero at the first sample of every channel (changes relative to the recording start, as exported); they are not band-pass filtered (power above 0.2 Hz is 16-70 % of the total per file, median over channels).
@@ -96,7 +96,7 @@ Acquisition facts that the recording files do not state, with where each value c
 - sourcedata/figshare_9783755/: retained screened provenance and manifest files from the source release; the original ZIP is omitted and no ZIP files remain on disk (see sourcedata/README).
 - code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
 - code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
-- code/qc/: unit check FLAG (hbo: declared unit implies median SD 116 uM (outside 0.005-50.0 uM); magnitudes fit mM (scaling factor ~1e+1); declared unit implies median SD 148 uM (outside 0.005-50.0 uM); magnitudes fit mM (scaling factor ~1e+1); hbr: declared unit implies median SD 122 uM (outside 0.005-50.0 uM); magnitudes fit); channel layout CONSISTENT, 1 outlier recordings.
+- code/qc/: unit and channel-distribution checks retained with their source-derived notes; channel layout CONSISTENT, 1 outlier recording.
 
 ## Paper and verification
 
