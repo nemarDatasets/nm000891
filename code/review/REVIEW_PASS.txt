@@ -1,1 +1,1 @@
-2026-11-05T21:11:51Z goal300 convert lane; review relative/path (VERDICT: PASS); load LOAD_OK (relative/path); snap a4118ef952
+2026-11 goal300 convert lane; review relative/path (VERDICT: PASS); load LOAD_OK (relative/path); snap a4118ef952

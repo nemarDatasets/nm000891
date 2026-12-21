@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""dep1024d date + header scan (read-only). For every text file of a tree (or of a file list) count date strings whose DAY is not 01
-with the dep1024b_datescrub patterns (dd Mon yyyy, Mon dd yyyy, yyyy-mm-dd, dd/mm/yyyy, compact yyyymmdd) plus dd.mm.yy(yy);
+"""deposit_passd date + header scan (read-only). For every text file of a tree (or of a file list) count date strings whose DAY is not 01
+with the deposit_passb_datescrub patterns (dd Mon yyyy, Mon dd yyyy, yyyy-mm-dd, dd/mm/yyyy, compact yyyymmdd) plus dd.mm.yy(yy);
 read EDF headers (patient, recording, startdate) and BrainVision .vmrk 'New Segment' timestamps. Matched values are NEVER printed:
-only file, pattern name and count.  Usage: dep1024d_datescan.py <tree> [--files listfile]
+only file, pattern name and count.  Usage: deposit_passd_datescan.py <tree> [--files listfile]
 Prints DATESCAN hits=<n> files=<m> edf_bad=<k> and exits 0.
 Allowlist (exact literal only, no pattern widening): the campaign directory name 'ieeg-nemar-20261005' (our packaging text in
-nm000516/nm000470 provenance lines; not a recording or personal date) is blanked before matching (dep1024d restart, 24 Oct)."""
+prior datasets provenance lines; not a recording or personal date) is blanked before matching (deposit_passd restart, 24 Oct)."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, "relative/path")
-from dep1024b_datescrub import PATS
+from deposit_passb_datescrub import PATS
 
 T = sys.argv[1].rstrip("/")
 files = None
@@ -53,7 +53,7 @@ for p in walk():
     ntext += 1
     t = open(p, "rb").read().decode("utf-8", "replace")
     t = t.replace("ieeg-nemar-20261005", "ieeg-nemar-CAMPAIGN")
-    # fNIRS lane (05 Nov): numeric TSV cells (onsets/durations like 58.20800931) are not dates; DOIs carry posting dates
+    # fNIRS conversion batch (05 Nov): numeric TSV cells (onsets/durations like 58.20800931) are not dates; DOIs carry posting dates
     if p.endswith(".tsv"):
         t = "\n".join("\t".join("" if re.fullmatch(r"[-+]?\d+(\.\d+)?([eE][-+]?\d+)?", c.strip()) else c for c in l.split("\t")) for l in t.splitlines())
     t = re.sub(r"\b10\.\d{4,9}/[^\s\"'<>]+", " ", t)

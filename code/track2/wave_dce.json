@@ -17,7 +17,7 @@
    "manifest_sha256": "7caec9911a88742b2be3c3584367e3113231866ef41cf00bf14e6318c93073d3",
    "path": "relative/path",
    "qa": {
-    "detail": "PASS entry tiers ['T7p'] (entry code geomd0_v24, utc 2026-11-11T20:15:45Z, status final under the revised rule: every READY tree of this code )",
+    "detail": "PASS entry tiers ['T7p'] (entry code geomd0_v24, utc 2026-11, status final under the revised rule: every READY tree of this code )",
     "pass_json": "relative/path",
     "pass_json_sha256": "614274f0d291b37a2854d11c457bc78c4e0440252426c962a26fb22f7ab35873",
     "state": "pass"
@@ -36,7 +36,7 @@
    "code_version": "geomd0_v24",
    "n_files": 6,
    "qa": {
-    "detail": "PASS entry tiers ['T7p'] (entry code geomd0_v24, utc 2026-11-11T20:15:45Z, status final under the revised rule: every READY tree of this code )",
+    "detail": "PASS entry tiers ['T7p'] (entry code geomd0_v24, utc 2026-11, status final under the revised rule: every READY tree of this code )",
     "pass_json": "relative/path/montage_qa/PASS.json",
     "pass_json_sha256": "614274f0d291b37a2854d11c457bc78c4e0440252426c962a26fb22f7ab35873",
     "state": "pass"
@@ -48,5 +48,5 @@
   }
  },
  "rule": "additions only: new text files under derivatives/fnirs-montage/; Levels added to existing events.json files where the column had no Levels or a code was missing; participants.tsv columns added or n/a cells filled, descriptions added to participants.json; no existing key, value or cell changed; every payload checked for base drift against the live main this commit is built on",
- "written_by": "fnirs_bids.track2_dce build-dce (private NEMAR enrichment, Track 2 wave DCE)"
+ "written_by": "fnirs_bids.track2_dce build-dce (NEMAR enrichment, Track 2 wave DCE)"
 }

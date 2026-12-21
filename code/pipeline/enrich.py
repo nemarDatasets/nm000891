@@ -1,4 +1,4 @@
-"""Enrich a BIDS-NIRS NEMAR deposit with sourcedata/, code/, the OA paper and QC (Bruno 5 Nov 2026 10:52 UTC).
+"""Enrich a BIDS-NIRS NEMAR deposit with sourcedata/, code/, the OA paper and QC (Curator 5 Nov 2026 10:52 UTC).
 
 prepare  builds a stage directory for one dataset, read-only on the originals and on the deposited tree:
          - sourcedata/<repository>_<id>/<relpath>: every original file of the release, exactly as downloaded (same relative
@@ -528,9 +528,9 @@ def prepare(pid, stage, tree=None, parallel processs=8, papers_dir=None, qc_dir=
     ft = files_tree or tree              # BIDS files of the current main (another lane's corrected tree when given)
     cd = conv_dir or f'{W}/conv'
     ctokens = set(tokens) | (set(read_tokens(os.path.dirname(cd))) if conv_dir else set())   # our own texts
-    # source participant codes that the conversion replaced by another label (subject_map.tsv) never appear outside
-    # sourcedata/ (Bruno rule 4, 5 Nov: the mapping only in sourcedata context)
-    for smp in {f'{cd}/subject_map.tsv', f'{W}/conv/subject_map.tsv'}:
+    # source participant codes that the conversion replaced by another label (participant_labels.tsv) never appear outside
+    # sourcedata/ (Curator rule 4, 5 Nov: the mapping only in sourcedata context)
+    for smp in {f'{cd}/participant_labels.tsv', f'{W}/conv/participant_labels.tsv'}:
         try:
             for r in csv.DictReader(open(smp, encoding='utf-8'), delimiter='\t'):
                 sc, lb = (r.get('source_code') or '').strip(), (r.get('bids_label') or '').strip()
@@ -633,7 +633,7 @@ def prepare(pid, stage, tree=None, parallel processs=8, papers_dir=None, qc_dir=
     lic = [f'Licence of the original release ({plan["cid"]}) as stated by the source: {lic_name}',
            f'Licence URL: {lic_url or "not stated"}', f'Licence statement source: {row.get("licence_src") or "census"}',
            f'Redistribution (census reading of the licence): {row.get("redistribution") or "unknown"}',
-           'This NEMAR copy of the original files was approved by Bruno author (24 Oct 2026, curated copy allowed). '
+           'This NEMAR copy of the original files was approved by Curator author (24 Oct 2026, curated copy allowed). '
            'It is not a publication or redistribution of the release; obtain the data from the original repository.']
     wfile(files_dir, 'sourcedata/LICENCE-source.txt', '\n'.join(lic) + '\n')
     # ---- paper
@@ -718,8 +718,8 @@ def prepare(pid, stage, tree=None, parallel processs=8, papers_dir=None, qc_dir=
     for b in ('gate_report.json', 'conversion_report.json', 'validator.json'):
         if os.path.exists(f'{cd}/{b}'):
             code_files.append((f'code/review/conv_{b}', f'{cd}/{b}'))
-    if os.path.exists(f'{cd}/subject_map.tsv'):   # source code -> BIDS label: sourcedata context only
-        wfile(files_dir, 'sourcedata/subject_map.tsv', open(f'{cd}/subject_map.tsv', encoding='utf-8').read())
+    if os.path.exists(f'{cd}/participant_labels.tsv'):   # source code -> BIDS label: sourcedata context only
+        wfile(files_dir, 'sourcedata/participant_labels.tsv', open(f'{cd}/participant_labels.tsv', encoding='utf-8').read())
     for b in ('REVIEW_PASS', 'GATE', 'VERIFY_OK'):
         if os.path.exists(f'{W}/{b}'):
             code_files.append((f'code/review/{b}.txt', f'{W}/{b}'))
@@ -845,12 +845,12 @@ def prepare(pid, stage, tree=None, parallel processs=8, papers_dir=None, qc_dir=
         entry.append('  - code/, code/qc/ refreshed; code/processing/ (config.py + fnirs_pipeline.py, one-command fNIRS processing) added or refreshed.')
         if rep.get('name_changed'):
             entry.append(f'  - Name changed to "{rep["name_changed"][1]}" (was "{rep["name_changed"][0]}").')
-        if show(tree, base, 'code/review/conv_subject_map.tsv') is not None and os.path.exists(f'{cd}/subject_map.tsv'):
-            entry.append('  - code/review/conv_subject_map.tsv moved to sourcedata/subject_map.tsv (participant-code mapping only in sourcedata).')
+        if show(tree, base, 'code/review/conv_participant_labels.tsv') is not None and os.path.exists(f'{cd}/participant_labels.tsv'):
+            entry.append('  - code/review/conv_participant_labels.tsv moved to sourcedata/participant_labels.tsv (participant-code mapping only in sourcedata).')
         if files_tree:
             entry.append('  - code/review/ and code/qc/ rebuilt from the corrected tree; review/load-check files of the earlier tree that '
                          'named release participant codes removed from code/ (the source-code to label mapping is kept only in '
-                         'sourcedata/subject_map.tsv).')
+                         'sourcedata/participant_labels.tsv).')
         if not rep.get('amend_readded') and not rep.get('amend_removed'):
             entry[1] = f'  - sourcedata/{srcname}/ unchanged ({rep["sourcedata_files"]} files).'
     if changes:
@@ -1086,8 +1086,8 @@ def commit(pid, stage, tree, base, message):
         if (a.st_dev, a.st_ino, a.st_size) != (b.st_dev, b.st_ino, b.st_size) or b.st_size != size:
             raise SystemExit(f'hardlink check failed: {key}')
         linked += 1
-    env = {'GIT_INDEX_FILE': os.path.join(stage, 'index.tmp'), 'GIT_AUTHOR_NAME': 'Bruno author',
-           'GIT_AUTHOR_EMAIL': 'contact omitted', 'GIT_COMMITTER_NAME': 'Bruno author',
+    env = {'GIT_INDEX_FILE': os.path.join(stage, 'index.tmp'), 'GIT_AUTHOR_NAME': 'Curator author',
+           'GIT_AUTHOR_EMAIL': 'contact omitted', 'GIT_COMMITTER_NAME': 'Curator author',
            'GIT_COMMITTER_EMAIL': 'contact omitted'}
     if os.path.exists(env['GIT_INDEX_FILE']):
         os.remove(env['GIT_INDEX_FILE'])
