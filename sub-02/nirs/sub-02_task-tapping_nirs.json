@@ -6,51 +6,6 @@
   "RecordingType": "continuous",
   "Manufacturer": "Shimadzu",
   "ManufacturersModelName": "LIGHTNIRS",
-  "FactsProvenance": {
-    "wavelengths": {
-      "Value": [
-        780,
-        805,
-        830
-      ],
-      "Confidence": "device-spec-unverified-in-source",
-      "Source": "https://doi.org/10.3389/fninf.2018.00005 (Shin et al. 2018, same group and same LIGHTNIRS device, Materials and methods > Preprocessing); https://www.neurospec.com/products/lightnirs (distributor page)",
-      "Quote": "ΔOD is the change in the detected OD at the wavelength provided in the subscript (780, 805, or 830 nm); distributor: 'The three-wavelength technology (780, 805, and 830 nm) in LIGHTNIRS'",
-      "Note": "NOT verified in the source recording files (fNIRS 01.mat..fNIRS 30.mat hold HbO/HbR concentration changes only) or in Bak et al. (2019, doi:10.3390/electronics8121486), which specifies only a 'three-wavelength' Shimadzu LIGHTNIRS system. The values [780, 805, 830] nm are borrowed from Shin et al. (2018, doi:10.3389/fninf.2018.00005) and LIGHTNIRS distributor specs solely to satisfy the SNIRF probe wavelengths schema field.",
-      "VerifiedInSourceRecording": false
-    },
-    "sampling_frequency": {
-      "Value": 13.333333333333334,
-      "Confidence": "stated",
-      "Source": "every 'fNIRS NN.mat': nfo.fs and dat.fs",
-      "Quote": "nfo.fs 13.333333333333334"
-    },
-    "device": {
-      "Value": "Shimadzu LIGHTNIRS",
-      "Confidence": "paper",
-      "Source": "https://doi.org/10.3390/electronics8121486 (2.2 Apparatus)",
-      "Quote": "The fNIRS data were recorded by a three-wavelength continuous-time multi-channel fNIRS system (LIGHTNIRS, Shimadzu, Kyoto, Japan) consisting of eight light sources (Tx) and eight detectors (Rx)."
-    },
-    "channel_kinds": {
-      "Value": "HbO (labels Ch<kk>oxy) and HbR (labels Ch<kk>deoxy); one MATLAB variable ch<i> per label in nfo.clab order",
-      "Confidence": "stated",
-      "Source": "every 'fNIRS NN.mat': nfo.clab, dat.signal",
-      "Quote": "dat.signal 'NIRS (oxy, deoxy)'; nfo.clab ['Ch01oxy', ..., 'Ch20oxy', 'Ch01deoxy', ..., 'Ch20deoxy']"
-    },
-    "hb_unit": {
-      "Value": "mM*cm",
-      "Confidence": "stated",
-      "Source": "every 'fNIRS NN.mat': dat.yUnit",
-      "Quote": "dat.yUnit 'mM*cm'",
-      "Note": "paper figure 3/4 captions: 'The X- and Y-axes units are ms and mM·cm, respectively.'"
-    },
-    "layout": {
-      "Value": "BBCI toolbox MATLAB export: variables ch1..ch40 (one continuous vector per channel label), mrk (time ms, y one-hot, className), mnt (positions NaN, box), nfo (fs, clab, T), dat (yUnit, snr)",
-      "Confidence": "stated",
-      "Source": "released MATLAB recording tables, represented in this repository by the screened provenance record",
-      "Quote": "fNIRS 01.mat: 40 vectors ch1..ch40 of 30003 samples; nfo.T 30003; mrk.time (75,) ms; mrk.className ['RIGHT', 'LEFT', 'FOOT']"
-    }
-  },
   "SNIRFContainerNotes": "Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered.",
   "OptodeLayoutNote": "The physical Shimadzu LIGHTNIRS montage has 8 sources and 8 detectors and 20 HbO/HbR measurement channels. The released MATLAB files expose only Ch01oxy..Ch20deoxy channel labels and do not provide a physical source-detector pairing table or optode coordinates. Therefore channels.tsv sets source and detector to n/a, and its neutral Ch01oxy..Ch20deoxy names match the released channel labels; optodes.tsv records the physical 8-source/8-detector inventory with unknown coordinates."
 }
