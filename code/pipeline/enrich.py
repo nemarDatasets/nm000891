@@ -23,7 +23,7 @@ commit   builds the new commit on top of origin/main with a temporary index (no 
          adjusted branch stay untouched), hardlinks originals into .git/annex/objects (verified inode/size), writes
          pointer files; prints the commit id. Pushing / S3 upload / verification are done by bin/enrich_one.sh.
 
-usage: python -m fnirs_bids.enrich prepare --id ID --stage DIR [--tree T] [--parallel processs 8]
+usage: python -m fnirs_bids.enrich prepare --id ID --stage DIR [--tree T] [--parallel_jobs 8]
        python -m fnirs_bids.enrich commit  --id ID --stage DIR --tree T --base <origin/main sha>
 """
 from __future__ import annotations
@@ -563,7 +563,7 @@ def prepare(pid, stage, tree=None, parallel_jobs=8, papers_dir=None, qc_dir=None
             match = (rc[1] == (md5 if rc[0] == 'md5' else sha))
         return rel, size, sha, md5, rc, match, scr
 
-    with ThreadPoolExecutor(parallel processs) as ex:
+    with ThreadPoolExecutor(parallel_jobs) as ex:
         res = list(ex.map(one, files))
     annex_rows, man_rows, excl_rows = [], [], []
     rc_counts = Counter()
@@ -1129,13 +1129,13 @@ def main(argv=None):
     ap.add_argument('--stage', required=True)
     ap.add_argument('--tree')
     ap.add_argument('--base')
-    ap.add_argument('--parallel processs', type=int, default=8)
+    ap.add_argument('--parallel_jobs', type=int, default=8)
     ap.add_argument('--message')
     ap.add_argument('--files-tree')
     ap.add_argument('--conv-dir')
     a = ap.parse_args(argv)
     if a.cmd == 'prepare':
-        rep = prepare(a.id, a.stage, a.tree, a.parallel processs, files_tree=a.files_tree, conv_dir=a.conv_dir)
+        rep = prepare(a.id, a.stage, a.tree, a.parallel_jobs, files_tree=a.files_tree, conv_dir=a.conv_dir)
         print('PREPARE_OK', a.id, json.dumps({k: rep[k] for k in ('source_files', 'sourcedata_files', 'sourcedata_bytes', 'excluded',
                                                                    'excluded_reasons', 'files_with_dates', 'version_to', 'qc')}),
               'paper=' + str(rep['paper'].get('decision')))

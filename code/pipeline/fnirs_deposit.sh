@@ -204,7 +204,7 @@ if ! "$WRAP" bash -c "export PATH=$TOOLS/gitshim:\$PATH; cd '$T' && git cat-file
 fi
 # ---- S3 upload of every missing / wrong-size key with the missing-keys uploader (sha256 read-back + setpresentkey)
 say "uploader: upload_worker.sh $ID $NM $T $W/upload_worker (scan,upload,register,check)"
-bash $H/upload_worker.sh $ID $NM $T $W/upload_worker --phases scan,upload,register,check --up-par 2 --ver-par 2 --conc 16 --part 64 --numparallel processs 32 > $D/upload.log 2>&1; mrc=$?
+bash $H/upload_worker.sh $ID $NM $T $W/upload_worker --phases scan,upload,register,check --up-par 2 --ver-par 2 --conc 16 --part 64 --numparallel_jobs 32 > $D/upload.log 2>&1; mrc=$?
 say "uploader rc=$mrc $(tail -1 $W/upload_worker/UPLOAD_STATUS 2>/dev/null || tail -1 $W/upload_worker/UPLOAD_STATUS 2>/dev/null)"
 [ $mrc = 0 ] && [ -e $W/upload_worker/UPLOAD_STATUS ] || hold "upload_worker did not finish OK (see $W/upload_worker/upload.log)"
 # ---- bids-cli finish (resume the same id: commit/push, nothing left to copy, git-annex branch push, status read)
@@ -255,7 +255,7 @@ RELS=$(echo "$LGP" | grep -o 'releases=[0-9]*' | cut -d= -f2); PS=$(echo "$LGP" 
 say "verify nm=$NM head=$HEAD remote_main=$RMAIN main_ok=$MAINOK annexed=$NA s3: $S3R github_private=$PRIVG tags=$TAGS releases=$RELS publish='$PS' files=$NF bytes=$SZ"
 echo "$S3R" | grep -q "missing=0 wrong_size=0" && [ "$MAINOK" = 1 ] && [ "$PRIVG" = true ] && [ "$TAGS" = 0 ] && [ "$RELS" = 0 ] && [ "$PS" = "Status: none" ] || { say "DEP_FAIL verify"; exit 7; }
 # deposit_passd: full S3 sha256 read-back of every annexed key + anonymous github.com page
-bash $H/upload_worker.sh $ID-rb $NM $T $W/upload_workerrb --phases scan,upload,check --only-class OK,UP,REG --up-par 2 --ver-par 2 --conc 16 --part 64 --numparallel processs 32 > $D/mku_rb.log 2>&1; rbrc=$?
+bash $H/upload_worker.sh $ID-rb $NM $T $W/upload_workerrb --phases scan,upload,check --only-class OK,UP,REG --up-par 2 --ver-par 2 --conc 16 --part 64 --numparallel_jobs 32 > $D/mku_rb.log 2>&1; rbrc=$?
 RBV=$(cat $W/upload_workerrb/verified*.tsv 2>/dev/null | grep -c 'sha256=match'); RBM=$(cat $W/upload_workerrb/mismatch*.tsv 2>/dev/null | grep -c .)
 say "readback rc=$rbrc sha256_match_lines=$RBV mismatch=${RBM:-0} annexed=$NA :: $(tail -1 $W/upload_workerrb/UPLOAD_STATUS 2>/dev/null || tail -1 $W/upload_workerrb/UPLOAD_STATUS 2>/dev/null)"
 [ $rbrc = 0 ] && [ -e $W/upload_workerrb/UPLOAD_STATUS ] && [ "${RBM:-0}" = 0 ] && [ "$RBV" -ge "$NA" ] || { say "DEP_FAIL readback"; exit 7; }
