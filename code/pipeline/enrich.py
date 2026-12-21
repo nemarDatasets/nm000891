@@ -512,7 +512,7 @@ def screen_code(text, tokens):
 # ---------------------------------------------------------------- prepare
 def prepare(pid, stage, tree=None, parallel_jobs=8, papers_dir=None, qc_dir=None, review_dir=None, files_tree=None, conv_dir=None):
     t0 = time.time()
-    W = f'{root_six}relative/work}'
+    W = f'{root_six}/relative/work'
     tree = tree or f'{W}/bids'
     plan = load_plan(pid)
     row = load_row(plan['cid'])
