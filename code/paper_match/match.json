@@ -1,13 +1,13 @@
 {
  "nm": "nm000891",
- "written_utc": "2026-11-08T16:56:38Z",
+ "written_utc": "2026-11",
  "matched_against": {
   "repo": "nemarDatasets/nm000891",
   "branch": "main",
   "sha": "54d473868fc8960460d49c82945b1ea19d53c286",
-  "commit_date": "2026-11-05T21:55:53+00:00",
+  "commit_date": "2026-11+00:00",
   "commit_subject": "1.0.1: add sourcedata/ (original release, 3 files), code/ (conversion code a4118ef952, review, gate), code/qc/ (units, channels)",
-  "cloned_utc": "2026-11-08T15:31:15Z",
+  "cloned_utc": "2026-11",
   "method": "fresh git clone --depth 1 --filter=blob:limit=2m of main (text files only), read-only"
  },
  "document": {
