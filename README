@@ -28,7 +28,7 @@ Sujin Bak, Jinwoo Park, Jaeyoung Shin, Jichai Jeong. "Open Access fNIRS Dataset 
 
 ## At a glance
 
-- 30 participants; 0 sessions; 30 SNIRF recordings; 40 channels per recording (20 HbO + 20 HbR); task: tapping; device: Shimadzu LIGHTNIRS; sampling rate: 13.3333 Hz.
+- 30 participants; 0 sessions; 30 SNIRF recordings; 40 channels per recording (20 HbO + 20 HbR); task: tapping; device: Shimadzu LIGHTNIRS; sampling rate: 13.33 Hz (13.3333 Hz).
 
 ## Directory layout
 
@@ -57,7 +57,7 @@ Sujin Bak, Jinwoo Park, Jaeyoung Shin, Jichai Jeong. "Open Access fNIRS Dataset 
 - signal tables were written to SNIRF 1.1. Hemoglobin columns became processed channels (SNIRF dataType 99999 with dataTypeLabel HbO/HbR; BIDS types NIRSCWHBO/NIRSCWHBR); values are unchanged. The tables carry no physical probe pair list, so `channels.tsv` sets source and detector to `n/a`; neutral channel names match the released `Ch01oxy`..`Ch20deoxy` labels. No positions are stored. Event codes from the marker (or Task) column became stim groups.
 - Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
-- Notes from the readers: channel names carry the released labels (nfo.clab `Ch<kk>oxy` / `Ch<kk>deoxy`, channels 01-20); no source/detector pairs are present in the release, so `channels.tsv` uses `n/a`. Sampling is 13.3333 Hz from nfo.fs; hemoglobin values are in mM.cm as released. The nominal [780, 805, 830] nm wavelengths are borrowed from LIGHTNIRS device specifications and are not verified per channel in the source MATLAB recordings, which hold HbO/HbR concentration changes only. Stimulus names are mapped to one spelling per trigger code.
+- Notes from the readers: channel names carry the released labels (nfo.clab `Ch<kk>oxy` / `Ch<kk>deoxy`, channels 01-20); no source/detector pairs are present in the release, so `channels.tsv` uses `n/a`. Sampling is 13.33 Hz (13.3333 Hz) from nfo.fs; hemoglobin values are in mM.cm as released. The nominal [780, 805, 830] nm wavelengths are borrowed from LIGHTNIRS device specifications and are not verified per channel in the source MATLAB recordings, which hold HbO/HbR concentration changes only. Stimulus names are mapped to one spelling per trigger code.
 
 ## Data provenance
 
