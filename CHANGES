@@ -1,4 +1,5 @@
 1.0.16	2026-12-20
+  - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
   - Corrected all 30 channels.tsv files: source and detector are n/a because the release has 20 HbO/HbR channel labels but no physical source-detector pairing table for the 8-source, 8-detector Shimadzu LIGHTNIRS montage; neutral channel names match the released Ch01oxy..Ch20deoxy labels.
   - Documented borrowed nominal wavelengths [780, 805, 830] nm separately from values verified in the source recordings, and removed internal inspection-job strings from NIRS sidecars.
   - Documented that the original Figshare ZIP is omitted from this repository and that no ZIP files remain on disk; refreshed exact-commit evidence.

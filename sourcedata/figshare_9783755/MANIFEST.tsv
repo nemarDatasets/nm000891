@@ -1,4 +1,0 @@
-path	bytes	sha256	md5	repository_checksum	repository_checksum_check	screened_as	date_strings	repository_status
-DL_DONE	112	917bddd7721913b5758877ea61ac6cf94348a1280adee622c361ac8bd3ca26dd	3062c16b3f68a451c23268c56c2b9568	n/a	n/a	text	1	omitted
-MANIFEST.tsv	139	7df67b143fb16176f06ff6f8649f5a065042394b5484cbbca5ccb331fde0538f	2d00e0436de42118544f8b98ea13a3f6	n/a	n/a	text	0	retained
-fNIRS data.zip	244695077	5fad4740bae94a24eeb7c1d29d9660ac2c8c370f81f93d5f7d39da13604d255c	6fd5453a7bdc164a9a625d08fcbe87d6	n/a	n/a	archive	0	omitted

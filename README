@@ -1,5 +1,7 @@
 # Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping
 
+The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
+
 Converted BIDS-NIRS derivative of the public Figshare release (BIDS 1.10, SNIRF). Please cite the original release.
 ## Dataset type: derivative
 - dataset_description.json says DatasetType "derivative" because the release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes, not measured light intensities. The values are those of the release, unchanged.
