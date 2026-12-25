@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
-  "description": "Open-access functional near-infrared spectroscopy (fNIRS) recordings from 30 healthy volunteers performing unilateral finger- and foot-tapping, intended for classification of tapping type. Data were acquired with a Shimadzu LIGHTNIRS system (40 channels: 20 HbO and 20 HbR, 13.33 Hz). This BIDS-NIRS derivative converts the released hemoglobin concentration changes to SNIRF without altering the values.",
-  "methods_description": "fNIRS was recorded with a three-wavelength continuous-wave multi-channel LIGHTNIRS system (Shimadzu) with eight sources and eight detectors, sampled at 13.33 Hz. Each participant has one continuous recording of about 2250 s with tapping event markers. Released HbO and HbR concentration changes (mM*cm) were converted to SNIRF 1.1 unchanged.",
+  "description": "This dataset provides continuous fNIRS recordings from 30 healthy volunteers performing unilateral finger- and foot-tapping, intended for classification of motor-related brain activation. Data were acquired with a Shimadzu LIGHTNIRS system at 13.33 Hz and are released as oxygenated and deoxygenated haemoglobin concentration changes (20 HbO and 20 HbR channels per recording). This is a BIDS-NIRS (SNIRF) conversion of the public Figshare release.",
+  "methods_description": "Data were recorded with a three-wavelength continuous-wave multi-channel fNIRS system (LIGHTNIRS, Shimadzu) with eight sources and eight detectors, sampled at 13.33 Hz. Each participant has one continuous recording of about 2250 s with tapping task events. Haemoglobin concentration changes are reported in mM·cm and were converted to SNIRF without filtering or resampling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -31,13 +31,15 @@
       "term": "foot tapping"
     },
     {
-      "term": "brain-computer interface"
+      "term": "Motor Cortex",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D009044"
     },
     {
       "term": "classification"
     },
     {
-      "term": "hemoglobin"
+      "term": "brain-computer interface"
     }
   ],
   "related_identifiers": [
@@ -86,5 +88,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "b2f14be0203a9bc06a982dbd614763d59b3b2ca6b3804ca23972bd2fdc5b0cf1"
+  "source_hash": "b080515376f469f7d44316b90a91f6e4f6c34f86ab45f5d3072325d011147273"
 }
