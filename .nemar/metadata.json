@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
-  "description": "This dataset provides continuous fNIRS recordings from 30 healthy volunteers performing unilateral finger- and foot-tapping, intended for classification of motor-related brain activation. Data were acquired with a Shimadzu LIGHTNIRS system at 13.33 Hz and are released as oxygenated and deoxygenated haemoglobin concentration changes (20 HbO and 20 HbR channels per recording). This is a BIDS-NIRS (SNIRF) conversion of the public Figshare release.",
-  "methods_description": "Data were recorded with a three-wavelength continuous-wave multi-channel fNIRS system (LIGHTNIRS, Shimadzu) with eight sources and eight detectors, sampled at 13.33 Hz. Each participant has one continuous recording of about 2250 s with tapping task events. Haemoglobin concentration changes are reported in mM·cm and were converted to SNIRF without filtering or resampling.",
+  "description": "A BIDS-NIRS conversion of an open-access fNIRS dataset from 30 volunteers performing unilateral finger- and foot-tapping. It contains continuous oxygenated and deoxygenated haemoglobin concentration changes from 20 channels around the C3 and C4 motor areas, recorded at 13.33 Hz with a Shimadzu LIGHTNIRS system. Each recording has 75 trials (25 each of left finger, right finger and foot tapping), for use in classifying motor task activation.",
+  "methods_description": "Data were recorded with a Shimadzu LIGHTNIRS system using 8 sources and 8 detectors over C3 and C4, giving 20 measurement channels with HbO and HbR signals. Participants performed 10-second tapping tasks: finger tapping at 2 Hz with the left or right hand, or foot tapping at 1 Hz. Each participant completed 75 trials. The released concentration signals were converted to SNIRF without filtering, resampling or scaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -31,15 +31,13 @@
       "term": "foot tapping"
     },
     {
-      "term": "Motor Cortex",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D009044"
-    },
-    {
-      "term": "classification"
+      "term": "motor cortex"
     },
     {
       "term": "brain-computer interface"
+    },
+    {
+      "term": "SNIRF"
     }
   ],
   "related_identifiers": [
@@ -88,5 +86,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "b080515376f469f7d44316b90a91f6e4f6c34f86ab45f5d3072325d011147273"
+  "source_hash": "bb377a5ae48489d8e6889a49b428dab6244b6594e713be6a29b7063cda5f7b85"
 }
