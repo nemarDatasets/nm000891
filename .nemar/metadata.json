@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
-  "description": "A BIDS-NIRS derivative of an open-access fNIRS dataset from 30 volunteers performing unilateral finger- and foot-tapping. It contains continuous oxygenated and deoxygenated haemoglobin concentration changes recorded with a Shimadzu LIGHTNIRS system over the motor cortex (around C3 and C4). Each recording has 75 trials, 25 each of right-hand finger tapping, left-hand finger tapping and foot tapping, for use in classifying tapping conditions.",
-  "methods_description": "Recordings used a Shimadzu LIGHTNIRS system with 8 sources and 8 detectors around C3 and C4, giving 20 measurement channels with HbO and HbR signals sampled at 13.33 Hz. Each trial had a 10-second task period: finger tapping at 2 Hz or foot tapping at 1 Hz. Concentration changes (mM*cm) were converted to SNIRF without filtering, resampling or scaling.",
+  "description": "A BIDS-NIRS derivative of an open-access fNIRS dataset in which 30 volunteers performed unilateral finger- and foot-tapping. It contains continuous oxygenated and deoxygenated haemoglobin changes recorded over the motor cortex (around C3 and C4) in SNIRF format, with 75 trials per participant across three conditions (left finger, right finger, foot tapping). The dataset supports classification of tapping movements from fNIRS signals.",
+  "methods_description": "Data were recorded with a Shimadzu LIGHTNIRS system with 8 sources and 8 detectors around C3 and C4, giving 20 measurement channels sampled at 13.33 Hz. Each recording has 75 trials (25 per condition) with 10-second task intervals: right and left finger tapping at 2 Hz and foot tapping at 1 Hz. HbO and HbR concentration changes (mM*cm) were converted to SNIRF without filtering, resampling, or scaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -33,10 +33,10 @@
       "term": "motor cortex"
     },
     {
-      "term": "classification"
+      "term": "brain-computer interface"
     },
     {
-      "term": "brain-computer interface"
+      "term": "classification"
     }
   ],
   "related_identifiers": [
@@ -85,5 +85,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "d48950c0e08edbcffc97c94949a3e0ff3599390b9eb5937103be4fe360d7c24a"
+  "source_hash": "4f3fe04782512ad2cce06387a285ff54e74c5d03cada6a8fca97c3968f5c29e5"
 }
