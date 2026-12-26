@@ -10,7 +10,7 @@ The [study paper](https://doi.org/10.3390/electronics8121486) describes the prot
 
 ## Channels and apparatus
 
-Bak et al. describe a Shimadzu LIGHTNIRS system with 8 sources and 8 detectors around C3 and C4. The source tables give the same counts. Each file contains 20 measurement channels with two signals each, for 40 columns of data. Labels run from Ch01 to Ch20 with oxy and deoxy suffixes. The source rate and SNIRF rate are both 13⅓ Hz. Values retain the source unit mM*cm (mM.cm in channels.tsv). Conversion interleaves HbO and HbR without filtering, resampling or scaling. The paper's subsequent filtering and epoching are analysis steps.
+Bak et al. describe a Shimadzu LIGHTNIRS system with 8 sources and 8 detectors around C3 and C4. The source tables give the same counts. Each file contains 20 measurement channels with two signals each, for 40 columns of data. Labels run from Ch01 to Ch20 with oxy and deoxy suffixes. The source rate and SNIRF rate are both 13⅓ Hz (13.33 Hz rounded). Values retain the source unit mM*cm (mM.cm in channels.tsv). Conversion interleaves HbO and HbR without filtering, resampling or scaling. The paper's subsequent filtering and epoching are analysis steps.
 
 The MATLAB files lack physical pair assignments and measured coordinates. Each optodes.tsv lists the physical inventory with unavailable coordinates. The source and detector columns of channels.tsv are n/a. In SNIRF, matching sourceIndex and detectorIndex values from 1 to 20 identify logical channels only. Position arrays contain NaN. The montage derivative gives template anchors for context and cannot localize individual optodes.
 

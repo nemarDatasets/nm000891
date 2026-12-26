@@ -2,4 +2,4 @@
 
 The conversion snapshot and input descriptions document the MATLAB to SNIRF export. The original ZIP is available separately from https://doi.org/10.6084/m9.figshare.9783755.v2. The conversion launcher expects a local copy under sourcedata/figshare_9783755/ in a separate working tree.
 
-The review, pipeline, paper comparison and QC files capture earlier stages of conversion. Historical paths and inventories refer to those stages. The processing scripts are examples. Optical density and Beer–Lambert steps require intensity data and are unsuitable for these released haemoglobin series. The root README.md describes the current files.
+The review, pipeline and QC files capture earlier stages of conversion. Historical paths and inventories refer to those stages. The processing scripts are examples. Optical density and Beer–Lambert steps require intensity data and are unsuitable for these released haemoglobin series. The root README.md describes the current files.
