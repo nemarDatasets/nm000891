@@ -1,3 +1,8 @@
+1.0.20	2026-12-26
+  - Refresh NeuralReport and distinguish its three-participant HTML report from the 30-recording inventory.
+  - Explain the C3 and C4 channel groups from Figure 1 and distinguish them from physical optode pairs. Clarify the historical placement excerpts.
+  - Correct the montage total to 18.7525 hours using the SNIRF sample counts and document the rights record for Figshare 10.6084/m9.figshare.9783755.v2.
+
 1.0.19	2026-12-26
   - Clarify rounded sampling frequency and historical inventory. Archive obsolete comparison reports and census output separately and update the conversion launcher.
 

@@ -1,21 +1,7 @@
-# fnirs-montage derivative of nm000891 (tier T7p: placements stated in the dataset's own text)
+# Channel landmarks for unilateral tapping
 
-The recordings of this dataset carry no optode positions. This derivative (geomd0_v24, base commit `cfa24890e45b13b99b04dd5a28e820e8a17b22d3`, refs/remotes/origin/main of the paper-lane clone) records the placements the dataset's own paper text, README, dataset_description.json and sourcedata documentation state, with the quoted line, file and line number as evidence. Raw files are not modified.
+Figure 1 of [Bak et al. (2019)](https://doi.org/10.3390/electronics8121486) places channels 1–10 around C3 and channels 11–20 around C4. The two rows of `paper_placements.tsv` associate C3 with channel 9 and C4 with channel 18. The coordinates are MNE standard_1005 template positions in fsaverage MRI space (millimetres). They are not measured optode positions.
 
-## Tier T7p (heuristic)
+The `file`, `line` and `quote` fields refer to line 67 of the README at commit `cfa24890e45b13b99b04dd5a28e820e8a17b22d3`. The placement table preserves excerpts from that description. The historical conversion manifest records the original outputs.
 
-- Every row of `paper_placements.tsv` is quoted from a text file of this dataset (`file`, `line`, `quote`). Nothing is inferred from figures or from other datasets.
-- `kind` = label: a standard 10-05 position named in a placement statement, placed at its standard_1005 template position (MNE `standard_1005` = colin27_1005, fsaverage MRI mm). These are the probe's stated anchor or coverage positions, not a measured position of each optode.
-- `kind` = coordinate: a row of a coordinate table in the stated space (MNI used as fsaverage MRI mm, Talairach as reported); `assigned_to` gives the channel number the table states, which is the paper's numbering and is not mapped to the SNIRF measurement list here.
-- `assigned_to` S<n>/D<n> only when the text ties the position to that optode number on the same line; those optodes are listed in `paper_optodes.tsv` (when present). Optode numbering in the paper may differ from the SNIRF numbering: check before use.
-- No `*_space-fsaverage_optodes.tsv` is written for T7p, because the text does not give a position for every optode of the recordings.
-
-## Space
-
-fsaverage MRI (FreeSurfer surface RAS) coordinates in millimetres. fsaverage's talairach.xfm is the identity, so these are also MNI305 coordinates; MNI152 coordinates reported by a source were used as reported (MNI152 and MNI305 differ by a few millimetres).
-
-## This dataset
-
-- Text files read: 5 (sourcedata/paper/10.6084_m9.figshare.9783755.v2.txt, sourcedata/paper/LICENSE.txt, README, dataset_description.json, sourcedata/README); unread: 0.
-- Evidence rows: 2 ({'label:channel': 2}); distinct 10-05 names: C3, C4.
-- Explicitly numbered optodes: 0 sources, 0 detectors.
+The same montage applies to all 30 recordings in `montage_recordings.tsv`. The T7p classification in `montages.tsv` means that the text identifies landmarks without assigning individual sources or detectors. The total duration uses the number of samples in each recording multiplied by the 75 ms sample interval.
