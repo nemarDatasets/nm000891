@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
-  "description": "A BIDS-NIRS conversion of an open-access fNIRS dataset from 30 volunteers performing unilateral finger- and foot-tapping. It contains continuous oxygenated and deoxygenated haemoglobin concentration changes from 20 channels around the C3 and C4 motor areas, recorded at 13.33 Hz with a Shimadzu LIGHTNIRS system. Each recording has 75 trials (25 each of left finger, right finger and foot tapping), for use in classifying motor task activation.",
-  "methods_description": "Data were recorded with a Shimadzu LIGHTNIRS system using 8 sources and 8 detectors over C3 and C4, giving 20 measurement channels with HbO and HbR signals. Participants performed 10-second tapping tasks: finger tapping at 2 Hz with the left or right hand, or foot tapping at 1 Hz. Each participant completed 75 trials. The released concentration signals were converted to SNIRF without filtering, resampling or scaling.",
+  "description": "A BIDS-NIRS derivative of an open-access fNIRS dataset from 30 volunteers performing unilateral finger- and foot-tapping. It contains continuous oxygenated and deoxygenated haemoglobin concentration changes recorded with a Shimadzu LIGHTNIRS system over the motor cortex (around C3 and C4). Each recording has 75 trials, 25 each of right-hand finger tapping, left-hand finger tapping and foot tapping, for use in classifying tapping conditions.",
+  "methods_description": "Recordings used a Shimadzu LIGHTNIRS system with 8 sources and 8 detectors around C3 and C4, giving 20 measurement channels with HbO and HbR signals sampled at 13.33 Hz. Each trial had a 10-second task period: finger tapping at 2 Hz or foot tapping at 1 Hz. Concentration changes (mM*cm) were converted to SNIRF without filtering, resampling or scaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -21,7 +21,6 @@
     {
       "term": "Spectroscopy, Near-Infrared",
       "subject_scheme": "MeSH",
-      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
       "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
@@ -34,10 +33,10 @@
       "term": "motor cortex"
     },
     {
-      "term": "brain-computer interface"
+      "term": "classification"
     },
     {
-      "term": "SNIRF"
+      "term": "brain-computer interface"
     }
   ],
   "related_identifiers": [
@@ -86,5 +85,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "bb377a5ae48489d8e6889a49b428dab6244b6594e713be6a29b7063cda5f7b85"
+  "source_hash": "d48950c0e08edbcffc97c94949a3e0ff3599390b9eb5937103be4fe360d7c24a"
 }
