@@ -1,5 +1,5 @@
 {
   "name": {
-    "Description": "Synthetic per-channel placeholder optode labels (S1..S20, D1..D20) corresponding to channel numbers Ch01..Ch20 in the released MATLAB concentration tables. The physical Shimadzu LIGHTNIRS array used 8 light sources and 8 detectors forming 20 channels (doi:10.3390/electronics8121486), but the source release does not include the physical source-detector pair mapping or optode coordinates."
+    "Description": "S1 through S8 and D1 through D8 enumerate the eight sources and eight detectors reported in the MATLAB dat structure and by Bak et al. (2019). These inventory labels do not map to the logical indices in the SNIRF measurement list. The released files lack physical pair assignments and optode coordinates."
   }
 }

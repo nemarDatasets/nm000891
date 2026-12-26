@@ -1,3 +1,6 @@
+1.0.18	2026-12-26
+  - Correct optodes.json to describe the eight source and eight detector inventory labels used in all 30 optode tables.
+
 1.0.17	2026-12-26
   - Pin Figshare 10.6084/m9.figshare.9783755.v2 and quote the study consent statement. Document the 30 MATLAB recordings, omitted ZIP and event classes.
   - Distinguish logical SNIRF indices from eight physical sources and eight detectors. Mark borrowed wavelengths as unverified and refine sampling and duration precision.
