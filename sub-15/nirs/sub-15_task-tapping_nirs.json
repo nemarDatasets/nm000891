@@ -1,11 +1,20 @@
 {
   "TaskName": "tapping",
-  "SamplingFrequency": 13.3333,
+  "SamplingFrequency": 13.333333333333334,
   "NIRSChannelCount": 40,
-  "RecordingDuration": 2250.38,
+  "RecordingDuration": 2250.375,
   "RecordingType": "continuous",
   "Manufacturer": "Shimadzu",
   "ManufacturersModelName": "LIGHTNIRS",
-  "SNIRFContainerNotes": "Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered.",
-  "OptodeLayoutNote": "The physical Shimadzu LIGHTNIRS montage has 8 sources and 8 detectors and 20 HbO/HbR measurement channels. The released MATLAB files expose only Ch01oxy..Ch20deoxy channel labels and do not provide a physical source-detector pairing table or optode coordinates. Therefore channels.tsv sets source and detector to n/a, and its neutral Ch01oxy..Ch20deoxy names match the released channel labels; optodes.tsv records the physical 8-source/8-detector inventory with unknown coordinates."
+  "SNIRFContainerNotes": "The paired sourceIndex and detectorIndex values 1 through 20 are logical measurement identifiers only. The 20 rows of each SNIRF position array are NaN. Do not infer physical pairs or geometry from these arrays.",
+  "OptodeLayoutNote": "The physical Shimadzu LIGHTNIRS montage has 8 sources and 8 detectors and 20 HbO/HbR measurement channels. The released MATLAB files expose only Ch01oxy..Ch20deoxy channel labels and do not provide a physical source-detector pairing table or optode coordinates. Therefore channels.tsv sets source and detector to n/a, and its neutral Ch01oxy..Ch20deoxy names match the released channel labels; optodes.tsv records the physical 8-source/8-detector inventory with unknown coordinates.",
+  "WavelengthProvenance": {
+    "NominalValuesNm": [
+      780,
+      805,
+      830
+    ],
+    "VerifiedInSourceRecording": false,
+    "Description": "Borrowed LIGHTNIRS wavelengths from Shin et al. (2018), https://doi.org/10.3389/fninf.2018.00005. The released HbO and HbR channels have no wavelength assignment."
+  }
 }

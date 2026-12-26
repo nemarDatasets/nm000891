@@ -1,9 +1,9 @@
 {
   "source": {
-    "Description": "Synthetic per-channel placeholder label (S1..S20 matching Ch01..Ch20); physical 8-source pairing is not provided in the source release."
+    "Description": "Physical source for this measurement. All entries are n/a because the release lacks a channel-to-optode key. SNIRF indices are logical channel numbers."
   },
   "detector": {
-    "Description": "Synthetic per-channel placeholder label (D1..D20 matching Ch01..Ch20); physical 8-detector pairing is not provided in the source release."
+    "Description": "Physical detector for this measurement. All entries are n/a because the release lacks a channel-to-optode key. SNIRF indices are logical channel numbers."
   },
   "wavelength_nominal": {
     "Description": "n/a because the released signals are precomputed HbO/HbR concentration changes (mM.cm) rather than raw optical intensities; borrowed LIGHTNIRS device-spec wavelengths [780, 805, 830] nm are not verified in the source files."

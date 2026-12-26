@@ -11,31 +11,30 @@
   ],
   "ReferencesAndLinks": [
     "https://doi.org/10.6084/m9.figshare.9783755.v2",
-    "https://figshare.com/articles/Open_access_fNIRS_dataset_for_classification_of_the_unilateral_finger-_and_foot-tapping/9783755",
-    "https://doi.org/10.3390/electronics8121486"
+    "https://doi.org/10.3390/electronics8121486",
+    "https://doi.org/10.3389/fninf.2018.00005"
   ],
   "GeneratedBy": [
     {
       "Name": "Depositor processing (as released)",
-      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. Processing not described by the source: neither the repository record nor the files of the release say how these values were produced from the measured intensities. Source format as read by the converter: signal tables."
+      "Description": "The MATLAB release contains continuous HbO and HbR changes in mM*cm. The conversion from light intensity to these values preceded this BIDS conversion."
     },
     {
       "Name": "BIDS-NIRS converter",
       "Version": "a4118ef952",
-      "CodeURL": "https://github.com/nemarDatasets/nm000891/tree/main/code",
       "Description": "Conversion of the public release to BIDS-NIRS"
     }
   ],
   "SourceDatasets": [
     {
       "DOI": "10.6084/m9.figshare.9783755.v2",
-      "URL": "https://figshare.com/articles/Open_access_fNIRS_dataset_for_classification_of_the_unilateral_finger-_and_foot-tapping/9783755",
+      "URL": "https://doi.org/10.6084/m9.figshare.9783755.v2",
       "Version": "2"
     }
   ],
   "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.3390/electronics8121486).",
-  "Version": "1.0.16",
+  "Version": "1.0.17",
   "EthicsApprovals": [
-    "Korea University Institutional Review Board (KUIRB-2019-0254-01)"
+    "Written consent from the participants approved by the Korea University Institutional Review Board (KUIRB-2019-0254-01) were submitted prior to data recording."
   ]
 }

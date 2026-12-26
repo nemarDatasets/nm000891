@@ -4,13 +4,18 @@
     "Units": "s"
   },
   "duration": {
-    "Description": "Duration of the event; n/a when the source marks onsets only",
+    "Description": "Task interval specified in section 2.3 of Bak et al. (2019).",
     "Units": "s"
   },
   "trial_type": {
-    "Description": "Condition / stimulus name as stored in the source file (SNIRF stim name, Homer CondNames or condition index, NIRx trigger code)"
+    "Description": "Condition from the MATLAB mrk class.",
+    "Levels": {
+      "right_finger_tapping": "RIGHT, right-hand finger tapping at 2 Hz",
+      "left_finger_tapping": "LEFT, left-hand finger tapping at 2 Hz",
+      "foot_tapping": "FOOT, tapping at 1 Hz on the dominant-hand side"
+    }
   },
   "value": {
-    "Description": "Stimulus amplitude / marker value as stored in the source file"
+    "Description": "Unit amplitude of the SNIRF stimulus. The condition is encoded by trial_type."
   }
 }
