@@ -1,3 +1,5 @@
+[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000891-blue)](https://doi.org/10.82901/nemar.nm000891)
+
 # Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping
 
 This BIDS-NIRS derivative contains continuous oxygenated and deoxygenated haemoglobin changes for all 30 volunteers in the unilateral tapping experiment. Each participant has one SNIRF recording. Together the recordings span 18.7525 hours, calculated from 900,120 samples per signal at 75 ms per sample across the 30 files.
