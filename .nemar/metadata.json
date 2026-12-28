@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Open Access fNIRS Dataset for Classification of Unilateral Finger- and Foot-Tapping",
-  "description": "A BIDS-NIRS conversion of an open-access fNIRS dataset recorded from 30 volunteers performing unilateral finger- and foot-tapping. It provides continuous oxygenated and deoxygenated haemoglobin concentration changes from 20 channels over the bilateral motor cortices (C3 and C4), with 75 trials per participant across three conditions (left finger, right finger, foot tapping). The data support classification of motor task activation from fNIRS signals.",
-  "methods_description": "Data were recorded with a Shimadzu LIGHTNIRS system (8 sources, 8 detectors, 20 channels around C3 and C4) sampled at about 13.33 Hz. Each recording has 75 trials (25 per condition), each with a 10-second task period after a 2-second introduction. Finger tapping was at 2 Hz and foot tapping at 1 Hz. Concentration changes (mM*cm) from the original release were converted to SNIRF without filtering, resampling or scaling.",
+  "description": "This dataset provides continuous oxygenated (HbO) and deoxygenated (HbR) hemoglobin concentration changes from functional near-infrared spectroscopy (fNIRS) recordings of 30 volunteers performing unilateral finger- and foot-tapping tasks. Each participant performed 75 trials, 25 per condition (right-hand finger tapping, left-hand finger tapping, foot tapping), recorded over motor cortex regions around C3 and C4. The data are a BIDS-NIRS (SNIRF) conversion of an openly released dataset intended for classification and brain-computer interface research.",
+  "methods_description": "Recordings used a Shimadzu LIGHTNIRS system with 8 sources and 8 detectors placed around C3 and C4, yielding 20 measurement channels with HbO and HbR signals sampled at 13.33 Hz. Each trial began with a 2-second introduction followed by a 10-second task period. Finger tapping was at 2 Hz and foot tapping at 1 Hz. Signals are provided as released in mM*cm without additional filtering, resampling, or scaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -19,6 +19,11 @@
       "term": "fNIRS"
     },
     {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+    },
+    {
       "term": "finger tapping"
     },
     {
@@ -31,12 +36,6 @@
     },
     {
       "term": "brain-computer interface"
-    },
-    {
-      "term": "Hemoglobins",
-      "subject_scheme": "MeSH",
-      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D006454"
     },
     {
       "term": "classification"
@@ -75,7 +74,7 @@
     "nirs"
   ],
   "sizes": [
-    "805 MB (63 files)"
+    "286 MB (31 files)"
   ],
   "formats": [
     ".html",
@@ -88,5 +87,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "1db47e87c996c9f0a4b38a5b080f58089f31ed4e790eea4e5d9c719efb364ec8"
+  "source_hash": "847f9862f2a647ad28af5a96c2a1a989ee07cb1d08ffb1a40b3f28c78f9d17e6"
 }
